@@ -1,0 +1,9 @@
+project: researchmate-ai
+
+# Which corpus the pipeline works on: public | private
+corpus: public
+
+# Model roles. Change names here, not in code.
+models:
+  fast: claude-haiku-5-5     # routing, grading, query rewriting (many cheap calls)
+  strong: claude-sonnet-5-5  # answer generation, paper comparison, faithfulness check

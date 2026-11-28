@@ -1,0 +1,22 @@
+# --- secrets ---
+.env
+
+# --- papers & everything derived from them (copyright safety) ---
+*.pdf
+data/*/raw/*
+data/*/processed/*
+data/*/index/*
+data/*/notes/*
+!data/*/*/.gitkeep
+# private corpus: never commit anything at all
+data/private/**
+!data/private/**/.gitkeep
+
+# --- python / tooling ---
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+qdrant_storage/
+.DS_Store

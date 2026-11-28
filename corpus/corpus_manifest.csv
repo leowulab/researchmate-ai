@@ -1,0 +1,21 @@
+doc_id,doi,title,cluster,role,license,snippet_policy,verified,note
+fi16120472,10.3390/fi16120472,Enhanced Fall Detection Using YOLOv7-W6-Pose for Real-Time Elderly Monitoring,A,method,cc-by-4.0,full,yes,Le2i
+info17070684,10.3390/info17070684,A Lightweight and Efficient Deep Learning Model Based on Improved YOLOv12 for Fall Detection in College Sport Activities,A,method,cc-by-4.0,full,yes,Le2i
+electronics13061141,10.3390/electronics13061141,A High-Precision Fall Detection Model Based on Dynamic Convolution in Complex Scenes,A,method,cc-by-4.0,full,yes,UR Fall Detection
+fi17080324,10.3390/fi17080324,Real-Time Fall Monitoring for Seniors via YOLO and Voice Interaction,A,system,cc-by-4.0,full,yes,Le2i
+electronics12051259,10.3390/electronics12051259,Detecting Human Falls in Poor Lighting: Object Detection and Tracking Approach for Indoor Safety,A,method,cc-by-4.0,full,yes,"Le2i, UR Fall Detection"
+app14199028,10.3390/app14199028,Elderly Fall Detection in Complex Environment Based on Improved YOLOv5s and LSTM,A,method,cc-by-4.0,full,yes,
+s25134128,10.3390/s25134128,Fall Detection Algorithm Using Enhanced HRNet Combined with YOLO,A,method,cc-by-4.0,full,yes,UR Fall Detection
+s23146283,10.3390/s23146283,Synergistic Integration of Skeletal Kinematic Features for Vision-Based Fall Detection,B,method,cc-by-4.0,full,yes,
+s24103036,10.3390/s24103036,Research on Human Posture Estimation Algorithm Based on YOLO-Pose,B,method,cc-by-4.0,full,yes,COCO
+s19051005,10.3390/s19051005,A Comprehensive Survey of Vision-Based Human Action Recognition Methods,B,survey,cc-by-4.0,full,yes,UCF 101
+computers2020088,10.3390/computers2020088,A Review on Video-Based Human Activity Recognition,B,survey,cc-by-3.0,full,yes,
+a18080533,10.3390/a18080533,High-Resolution Human Keypoint Detection: A Unified Framework for Single and Multi-Person Settings,B,method,cc-by-4.0,full,yes,COCO
+s26041192,10.3390/s26041192,Research of Fall Detection and Fall Prevention Technologies: A Review,C,survey,cc-by-4.0,full,yes,
+s23115212,10.3390/s23115212,The Methods of Fall Detection: A Literature Review,C,survey,cc-by-4.0,full,yes,UR Fall Detection
+app8101995,10.3390/app8101995,An Image-Based Fall Detection System for the Elderly,C,method,cc-by-4.0,full,yes,
+healthcare10010172,10.3390/healthcare10010172,Pathway of Trends and Technologies in Fall Detection: A Systematic Review,C,survey,cc-by-4.0,full,yes,"Le2i, UR Fall Detection"
+s21030947,10.3390/s21030947,Comprehensive Review of Vision-Based Fall Detection Systems,C,survey,cc-by-4.0,full,yes,"Le2i, UR Fall Detection"
+s23229069,10.3390/s23229069,A Lightweight Human Fall Detection Network,C,method,cc-by-4.0,full,yes,"Le2i, UR Fall Detection"
+make5040083,10.3390/make5040083,A Comprehensive Review of YOLO Architectures in Computer Vision: From YOLOv1 to YOLOv8 and YOLO-NAS,,survey,cc-by-4.0,full,yes,COCO
+s26082491,10.3390/s26082491,Safe Fall: Use of Predictive Modeling and Machine Vision Techniques for Fall Analysis and Fall Quality,,method,cc-by-4.0,full,yes,
