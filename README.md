@@ -9,7 +9,6 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -e ".[dev]"
 cp .env.example .env                                # then add your ANTHROPIC_API_KEY
 python scripts/check_setup.py
-python scripts/download_corpus.py
 pytest
 ```
 
