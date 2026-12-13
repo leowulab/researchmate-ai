@@ -1,4 +1,5 @@
 """Central place for paths and settings. Every other module imports from here."""
+from copy import deepcopy
 from pathlib import Path
 
 import yaml
@@ -10,10 +11,41 @@ load_dotenv(ROOT / ".env")
 CORPORA = ("public", "private")
 SUBDIRS = ("raw", "processed", "index", "notes")
 
+# Anything not set in config.yaml falls back to these. Tuning = changing numbers here or in config.yaml.
+DEFAULT_SETTINGS = {
+    "models": {"fast": "claude-haiku-5-5", "strong": "claude-sonnet-5-5",
+               "generator": None, "judge": None},          # None -> use "strong"
+    "retrieval": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "top_k": 5,
+    },
+    "generation": {"max_tokens": 700},
+    "chunking": {},
+}
+
 
 def load_config() -> dict:
     with open(ROOT / "config.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def _merge(base: dict, over: dict) -> dict:
+    for k, v in (over or {}).items():
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            _merge(base[k], v)
+        else:
+            base[k] = v
+    return base
+
+
+def get_settings() -> dict:
+    """config.yaml merged over DEFAULT_SETTINGS, with model roles resolved."""
+    s = _merge(deepcopy(DEFAULT_SETTINGS), load_config())
+    m = s["models"]
+    m["generator"] = m.get("generator") or m["strong"]
+    m["judge"] = m.get("judge") or m["strong"]
+    return s
 
 
 def corpus_dir(corpus: str, sub: str | None = None) -> Path:

@@ -1,0 +1,38 @@
+{
+ "manifest_sha": "6d905bcd8a000149",
+ "chunks_sha": "6b77879ccaa9cd53",
+ "n_docs": 20,
+ "n_chunks": 881,
+ "chunking": {
+  "target_words": 220,
+  "max_words": 320,
+  "min_words": 60,
+  "overlap_words": 40
+ },
+ "parser_versions": [
+  4
+ ],
+ "doc_ids": [
+  "a18080533",
+  "app14199028",
+  "app8101995",
+  "computers2020088",
+  "electronics12051259",
+  "electronics13061141",
+  "fi16120472",
+  "fi17080324",
+  "healthcare10010172",
+  "info17070684",
+  "make5040083",
+  "s19051005",
+  "s21030947",
+  "s23115212",
+  "s23146283",
+  "s23229069",
+  "s24103036",
+  "s25134128",
+  "s26041192",
+  "s26082491"
+ ],
+ "frozen_at_utc": "2026-12-05T16:30:14+00:00"
+}

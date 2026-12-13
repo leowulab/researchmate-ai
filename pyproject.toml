@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "researchmate"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["anthropic", "python-dotenv", "pyyaml", "requests", "pymupdf"]
+dependencies = ["anthropic", "python-dotenv", "pyyaml", "requests", "numpy", "fastembed"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
