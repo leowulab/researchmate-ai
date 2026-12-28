@@ -19,8 +19,11 @@ DEFAULT_SETTINGS = {
         "embedding_model": "BAAI/bge-small-en-v1.5",
         "query_prefix": "Represent this sentence for searching relevant passages: ",
         "top_k": 5,
+        "embed_metadata": False,       # put venue/year/type into the text that is embedded
+        "max_per_doc": None,           # e.g. 2: at most 2 chunks from the same paper in the top-k
     },
-    "generation": {"max_tokens": 700},
+    "generation": {"max_tokens": 700, "prompt_version": "v1",
+                   "context_metadata": False},   # show venue/year/type in each passage header
     "chunking": {},
 }
 

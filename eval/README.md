@@ -26,8 +26,10 @@ Roughly 70% `dev` (you tune against it) and 30% `test` (final numbers only; neve
 2. **Your own words**: question and `reference_answer`. Never paste sentences from a paper.
 3. **`must_contain`**: 1-8 words that appear in the paper's text and prove the fact (a number, a name, a distinctive term). A chunk counts as relevant if it comes from that paper and contains the phrase. Matching ignores case and punctuation. Look phrases up with `python scripts/grep_corpus.py "phrase"`.
 4. **Text only**: parsing drops table cells, so a fact that exists only in a table cannot be found. Keep such questions out for now; a handful of them will later measure what table extraction buys us.
-5. **Comparison questions need one evidence item per paper compared**, so recall can tell you whether the system found all of them.
-6. **Unanswerable questions must be checked, not assumed.** Pick something plausible that the corpus does not contain, run `grep_corpus.py` with every spelling variant, and list the terms in `absent_terms`. The validator fails if any occurs. Careful: a review paper in the corpus may mention things you believe are absent.
-7. Do not look at the baseline's answers before writing a question; that biases you toward questions it already handles.
+5. **Make `must_contain` carry the fact the answer needs.** For a numeric answer, use the number itself ("86.84"), not just a nearby term. The validator then fails when the number only exists in a table, which the parser drops. (A question whose evidence phrase is present but whose answer lives in a table looks like a retrieval failure and is not.)
+6. **Alternatives:** `must_contain` may be a list, e.g. `["channel state information", "CSI"]`; any one phrase makes a chunk relevant. Use it when the paper says the same thing in more than one way.
+7. **Comparison questions need one evidence item per paper compared**, so recall can tell you whether the system found all of them.
+8. **Unanswerable questions must be checked, not assumed.** Pick something plausible that the corpus does not contain, run `grep_corpus.py` with every spelling variant, and list the terms in `absent_terms`. The validator fails if any occurs. Careful: a review paper in the corpus may mention things you believe are absent.
+9. Do not look at the baseline's answers before writing a question; that biases you toward questions it already handles.
 
 `draft_questions.py` can draft single_fact questions for you, but its output is only a starting point.

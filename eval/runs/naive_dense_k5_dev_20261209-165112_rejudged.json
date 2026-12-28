@@ -1,0 +1,1677 @@
+{
+ "name": "naive_dense_k5_dev",
+ "created_utc": "20261209-165112",
+ "system": "naive_dense",
+ "split": "dev",
+ "k": 5,
+ "retrieval_only": false,
+ "settings": {
+  "retrieval": {
+   "embedding_model": "BAAI/bge-small-en-v1.5",
+   "query_prefix": "Represent this sentence for searching relevant passages: ",
+   "top_k": 5
+  },
+  "models": {
+   "fast": "claude-haiku-5-5",
+   "strong": "claude-sonnet-5-5",
+   "generator": "claude-sonnet-5-5",
+   "judge": "claude-sonnet-5-5"
+  },
+  "generation": {
+   "max_tokens": 700
+  },
+  "chunking": {}
+ },
+ "corpus": {
+  "chunks_sha": "6b77879ccaa9cd53",
+  "n_chunks": 881,
+  "matches_freeze": true
+ },
+ "golden_sha": "bdc531eecb63c0b3",
+ "summary": {
+  "single_fact": {
+   "n": 11,
+   "errors": 0,
+   "hit": 0.7272727272727273,
+   "recall": 0.7272727272727273,
+   "precision": 0.18181818181818182,
+   "mrr": 0.5757575757575758,
+   "doc_recall": 0.8181818181818182,
+   "correctness": 0.6363636363636364,
+   "faithfulness": 1.0,
+   "abstain": 0.36363636363636365,
+   "judge_errors": 0,
+   "in_tokens": 2835.090909090909,
+   "out_tokens": 248.8181818181818,
+   "seconds": 2.958181818181818
+  },
+  "comparison": {
+   "n": 7,
+   "errors": 0,
+   "hit": 0.8571428571428571,
+   "recall": 0.3333333333333333,
+   "precision": 0.2285714285714286,
+   "mrr": 0.3976190476190476,
+   "doc_recall": 0.7380952380952381,
+   "correctness": 0.42857142857142855,
+   "faithfulness": 1.0,
+   "abstain": 0.0,
+   "judge_errors": 0,
+   "in_tokens": 2635.5714285714284,
+   "out_tokens": 647.2857142857143,
+   "seconds": 5.8342857142857145
+  },
+  "synthesis": {
+   "n": 4,
+   "errors": 0,
+   "hit": 0.5,
+   "recall": 0.25,
+   "precision": 0.15000000000000002,
+   "mrr": 0.20833333333333331,
+   "doc_recall": 0.625,
+   "correctness": 0.375,
+   "faithfulness": 0.875,
+   "abstain": 0.25,
+   "judge_errors": 0,
+   "in_tokens": 2779,
+   "out_tokens": 590.25,
+   "seconds": 5.015
+  },
+  "unanswerable": {
+   "n": 4,
+   "errors": 0,
+   "hit": null,
+   "recall": null,
+   "precision": null,
+   "mrr": null,
+   "doc_recall": null,
+   "correctness": 1.0,
+   "faithfulness": 1.0,
+   "abstain": 1.0,
+   "judge_errors": 0,
+   "in_tokens": 2789.25,
+   "out_tokens": 229.25,
+   "seconds": 2.61
+  },
+  "ANSWERABLE": {
+   "n": 22,
+   "errors": 0,
+   "hit": 0.7272727272727273,
+   "recall": 0.5151515151515151,
+   "precision": 0.19090909090909092,
+   "mrr": 0.45227272727272727,
+   "doc_recall": 0.7575757575757576,
+   "correctness": 0.5227272727272727,
+   "faithfulness": 0.9772727272727273,
+   "abstain": 0.22727272727272727,
+   "judge_errors": 0,
+   "in_tokens": 2761.409090909091,
+   "out_tokens": 437.6818181818182,
+   "seconds": 4.247272727272727
+  },
+  "ALL": {
+   "n": 26,
+   "errors": 0,
+   "hit": 0.7272727272727273,
+   "recall": 0.5151515151515151,
+   "precision": 0.19090909090909092,
+   "mrr": 0.45227272727272727,
+   "doc_recall": 0.7575757575757576,
+   "correctness": 0.5961538461538461,
+   "faithfulness": 0.9807692307692307,
+   "abstain": 0.34615384615384615,
+   "judge_errors": 0,
+   "in_tokens": 2765.6923076923076,
+   "out_tokens": 405.61538461538464,
+   "seconds": 3.9953846153846153
+  }
+ },
+ "results": [
+  {
+   "id": "q001",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "Which three components does ESD-YOLO add to the YOLOv8 baseline to improve fall detection in complex scenes?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.8863
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.8695
+    },
+    {
+     "chunk_id": "electronics13061141::0006",
+     "doc_id": "electronics13061141",
+     "score": 0.8691
+    },
+    {
+     "chunk_id": "electronics13061141::0020",
+     "doc_id": "electronics13061141",
+     "score": 0.8617
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.8556
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.6,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   },
+   "answer": "ESD-YOLO changes three parts of YOLOv8s:\n\n1. **C2Dv3 module in the backbone.** It combines the C2f module with the DCNv3 dynamic convolution, replacing the convolution inside the C2f Bottleneck. This strengthens feature extraction and pose information for falling people in complex scenes [2][3].\n2. **DyHead detection head.** It replaces the original head and combines several attention operations. This lets the model capture spatial position relationships of falling targets at different scales and shapes [2][3].\n3. **EASlideloss loss function.** This is a slide loss based on exponential moving average. It replaces the original loss (BCE) and balances the model's attention to hard samples, improving accuracy and stability [2][3].",
+   "input_tokens": 3055,
+   "output_tokens": 249,
+   "llm_calls": 1,
+   "seconds": 4.01,
+   "trace": {
+    "cited": [
+     2,
+     3
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer names C2Dv3 (C2f with DCNv3) in the backbone, DyHead as the head, and EASlideloss (slide loss with exponential moving average), matching the reference; all claims are supported by passages 2 and 3.",
+    "judge_tokens": 3698
+   }
+  },
+  {
+   "id": "q002",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "By how much does ESD-YOLO improve mAP@0.5 over the YOLOv8 baseline on the authors' fall dataset, and what value does it reach?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.7879
+    },
+    {
+     "chunk_id": "s25134128::0032",
+     "doc_id": "s25134128",
+     "score": 0.7759
+    },
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.7736
+    },
+    {
+     "chunk_id": "electronics13061141::0015",
+     "doc_id": "electronics13061141",
+     "score": 0.7659
+    },
+    {
+     "chunk_id": "s25134128::0035",
+     "doc_id": "s25134128",
+     "score": 0.7654
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   },
+   "answer": "I could not find enough evidence in the provided papers to state the exact mAP@0.5 gain over YOLOv8 with confidence. The re",
+   "input_tokens": 3235,
+   "output_tokens": 700,
+   "llm_calls": 1,
+   "seconds": 5.38,
+   "trace": {
+    "cited": [],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 0,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The question is answerable (4.3 points gain to 88.7%), but the system refused to answer and gave no specifics; the refusal itself makes no unsupported claims.",
+    "judge_tokens": 3614
+   }
+  },
+  {
+   "id": "q003",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "Which public datasets did the ESD-YOLO authors combine to build their fall dataset, and how did they split it?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0014",
+     "doc_id": "electronics13061141",
+     "score": 0.6855
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.6625
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.6596
+    },
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.659
+    },
+    {
+     "chunk_id": "electronics13061141::0015",
+     "doc_id": "electronics13061141",
+     "score": 0.6569
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   },
+   "answer": "The authors combined the UR Fall Detection Dataset, the Fall Detection Dataset, and fall images collected from real-world scenes on the Internet. This covered varied illumination, angles, object similarity, and occlusion [1]. Together these yielded 4976 images, which were labeled in Yolo format with LabelImg, producing 5655 labeled samples of various poses [1].\n\nThey split the data 7:2:1 into a training set (70%), a test set (20%), and a validation set (10%) [1].\n\nNote that only two of the three sources are public datasets. The third is images gathered from the Internet [1].",
+   "input_tokens": 2737,
+   "output_tokens": 197,
+   "llm_calls": 1,
+   "seconds": 2.09,
+   "trace": {
+    "cited": [
+     1
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer names the same datasets (UR Fall Detection, Fall Detection, internet images), LabelImg YOLO labelling, and the 70/20/10 split, and all of it is supported by passage [1]. The 4976 images and 5655 samples figures also match the passage. The note that only two sources are public is a reasonable inference from the text.",
+    "judge_tokens": 3362
+   }
+  },
+  {
+   "id": "q005",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "How does ESD-YOLO modify the C2f module of the YOLOv8 backbone, and why only in the backbone?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "make5040083::0050",
+     "doc_id": "make5040083",
+     "score": 0.7583
+    },
+    {
+     "chunk_id": "make5040083::0049",
+     "doc_id": "make5040083",
+     "score": 0.7428
+    },
+    {
+     "chunk_id": "make5040083::0036",
+     "doc_id": "make5040083",
+     "score": 0.6887
+    },
+    {
+     "chunk_id": "make5040083::0035",
+     "doc_id": "make5040083",
+     "score": 0.6861
+    },
+    {
+     "chunk_id": "make5040083::0037",
+     "doc_id": "make5040083",
+     "score": 0.685
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 0.0
+   },
+   "answer": "I could not find enough evidence in the provided papers. None of the passages mention ESD-YOLO, so they do not say how it modifies the C2f module or why the change would be limited to the backbone.\n\nThe passages only describe the standard YOLOv8 design. In YOLOv8, the C2f module (cross-stage partial bottleneck with two convolutions) replaces YOLOv5's CSPLayer and combines high-level features with contextual information to improve detection accuracy [2]. The backbone is a modified CSPDarknet53 [1][2]. To answer the question, a passage describing ESD-YOLO itself would be needed.",
+   "input_tokens": 3273,
+   "output_tokens": 205,
+   "llm_calls": 1,
+   "seconds": 2.56,
+   "trace": {
+    "cited": [
+     1,
+     2
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 0,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The question is answerable per the reference (DCNv3 in C2f bottleneck, backbone only to limit computation), but the system refused to answer; its claims about standard YOLOv8 are supported by the passages.",
+    "judge_tokens": 3885
+   }
+  },
+  {
+   "id": "q007",
+   "type": "comparison",
+   "split": "dev",
+   "question": "Which YOLO version does each of these fall detection systems build on: the voice-assistant monitoring system, ESD-YOLO, the lightweight CGNS-YOLO network, and the scheme that combines a camera with WiFi signals?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.7919
+    },
+    {
+     "chunk_id": "fi16120472::0003",
+     "doc_id": "fi16120472",
+     "score": 0.7724
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.7716
+    },
+    {
+     "chunk_id": "fi17080324::0035",
+     "doc_id": "fi17080324",
+     "score": 0.7714
+    },
+    {
+     "chunk_id": "fi17080324::0019",
+     "doc_id": "fi17080324",
+     "score": 0.7685
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.25,
+    "precision": 0.4,
+    "mrr": 0.25,
+    "doc_recall": 0.5
+   },
+   "answer": "I could not find enough evidence in the provided papers to answer for all four systems. The passages say nothing about CGNS-YOLO or about a scheme that combines a camera with WiFi signals.\n\n- **Voice-assistant monitoring system:** It is built on YOLOv11, using its integrated pose estimation to extract 17 keypoints per person [4][5].\n- **ESD-YOLO:** It builds on YOLOv8s. It redesigns the backbone with the C2Dv3 module, swaps in DyHead as the detection head, and replaces the BCE loss with EASlideloss [3].\n- **CGNS-YOLO:** Not mentioned in the passages.\n- **Camera plus WiFi scheme:** Not mentioned in the passages.",
+   "input_tokens": 3043,
+   "output_tokens": 441,
+   "llm_calls": 1,
+   "seconds": 4.26,
+   "trace": {
+    "cited": [
+     3,
+     4,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer correctly gives YOLOv11 for the voice-assistant system and YOLOv8(s) for ESD-YOLO, but it omits CGNS-YOLO (YOLOv5s) and the camera+WiFi scheme (improved YOLOv5s), so only half the key facts are present. Every claim it does make is supported by the passages.",
+    "judge_tokens": 3754
+   }
+  },
+  {
+   "id": "q008",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How do ESD-YOLO and CGNS-YOLO differ in the architectural changes they make to their baseline YOLO detectors, and in what each change is meant to achieve?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "s23229069::0030",
+     "doc_id": "s23229069",
+     "score": 0.732
+    },
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.719
+    },
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.7091
+    },
+    {
+     "chunk_id": "make5040083::0018",
+     "doc_id": "make5040083",
+     "score": 0.7082
+    },
+    {
+     "chunk_id": "electronics13061141::0020",
+     "doc_id": "electronics13061141",
+     "score": 0.7069
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   },
+   "answer": "I could not find enough evidence in the provided papers to compare the two fully. The passages describe ESD-YOLO's modifications but not CGNS-YOLO's architectural changes.\n\n**ESD-YOLO (baseline YOLOv8s):**\n- **C2Dv3 module:** It is meant to enlarge the network's receptive field and improve feature extraction. This helps with targets of very different sizes, giving better box positioning and fewer missed detections [2]. It also helps capture the relationship between the falling person and the surroundings [5].\n- **DyHead as the detection head:** It is meant to capture spatial information better, so more targets are found in dense, crowded scenes and falls are detected with higher confidence [2].\n- **EASlideloss:** It is meant to make the model focus on difficult samples. Together with C2Dv3, this reduces false detections when the surroundings resemble or overlap the faller [5]. It also helps with occlusion [5].\n\n**CGNS-YOLO (baseline YOLOv5s):** The passages cover only its results compared with YOLOv5s, not its components. It is reported to find targets in dim, cluttered scenes and to localize bounding boxes better under intense lighting [1]. The modules behind these gains are not described, so I cannot say how its design differs from ESD-YOLO's.",
+   "input_tokens": 2520,
+   "output_tokens": 685,
+   "llm_calls": 1,
+   "seconds": 6.06,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The ESD-YOLO part is correct (C2Dv3, DyHead, EASlideloss and their purposes). The CGNS-YOLO components (GSConv, GDCN, NAM, SIoU, and the lightweight goal) are missing, so the comparison is incomplete. Every claim in the answer is supported by the passages.",
+    "judge_tokens": 3481
+   }
+  },
+  {
+   "id": "q010",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How does the elderly monitoring scheme that combines YOLOv5s with WiFi signals handle a person who is not visible to the camera, compared with purely camera-based detectors such as ESD-YOLO?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "fi17080324::0019",
+     "doc_id": "fi17080324",
+     "score": 0.8014
+    },
+    {
+     "chunk_id": "app14199028::0007",
+     "doc_id": "app14199028",
+     "score": 0.7921
+    },
+    {
+     "chunk_id": "fi16120472::0006",
+     "doc_id": "fi16120472",
+     "score": 0.7908
+    },
+    {
+     "chunk_id": "app14199028::0012",
+     "doc_id": "app14199028",
+     "score": 0.7904
+    },
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.7846
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   },
+   "answer": "**WiFi-augmented scheme:** The passages say video-based detection is precise and resists interference, but it often errs when the target is occluded. Passive monitoring based on WiFi signals handles this problem well [2]. The YOLOv5s scheme pairs the camera model with an LSTM-based WiFi fall detector that uses channel state information (CSI), plus a discriminator component [4]. This suggests the WiFi branch can still sense a person the camera cannot see. The passages do not explain how the discriminator combines the two outputs, so I can't describe that mechanism.\n\n**ESD-YOLO:** It is described as accurate across complex fall scenarios, suitable for real-time detection, and able to alert caregivers [5]. The passage says nothing about how it handles a person who is out of view or occluded, so I can't make a direct comparison on that point. Its conclusions mention only future work on reducing model size for mobile deployment [5].\n\n**Another camera-only approach:** A different system, not ESD-YOLO, uses two cameras processed independently to reduce blind spots and improve robustness to occ",
+   "input_tokens": 2524,
+   "output_tokens": 700,
+   "llm_calls": 1,
+   "seconds": 7.1,
+   "trace": {
+    "cited": [
+     2,
+     4,
+     5
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer correctly says the scheme uses an LSTM on WiFi CSI for occluded or unseen people and that ESD-YOLO is camera-only. It omits the Hampel filter and CNN+LSTM details and the visible-person handling by improved YOLOv5s, and it says nothing on ESD-YOLO's detection-head occlusion handling. All its claims are supported by the passages.",
+    "judge_tokens": 3362
+   }
+  },
+  {
+   "id": "q011",
+   "type": "comparison",
+   "split": "dev",
+   "question": "Which fall detection systems add a voice-based check after a suspected fall, and how does each use keypoint or pose information?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "fi17080324::0013",
+     "doc_id": "fi17080324",
+     "score": 0.8001
+    },
+    {
+     "chunk_id": "fi17080324::0005",
+     "doc_id": "fi17080324",
+     "score": 0.788
+    },
+    {
+     "chunk_id": "s23115212::0014",
+     "doc_id": "s23115212",
+     "score": 0.7858
+    },
+    {
+     "chunk_id": "fi17080324::0045",
+     "doc_id": "fi17080324",
+     "score": 0.7843
+    },
+    {
+     "chunk_id": "fi17080324::0035",
+     "doc_id": "fi17080324",
+     "score": 0.7825
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.2,
+    "mrr": 0.2,
+    "doc_recall": 0.5
+   },
+   "answer": "**Only the system in the Real-Time Fall Monitoring paper clearly fits.** The passages describe no other system that runs a voice check after a suspected fall.\n\n- **Proposed YOLOv11 system:** Its engine uses YOLOv11 with pose estimation to extract 17 anatomical keypoints per person. When a fall is detected, a voice assistant starts. It uses text-to-speech and speech-to-text to talk with the user, and an intent recognition unit sorts the reply into categories such as \"I'm fine,\" \"Help,\" or no response [5]. The authors say this verification of user intent helps cut false alarms [4]. Caregivers are alerted through Telegram when help is needed [5]. The passages do not detail exactly how the keypoints are turned into a fall decision.\n\n- **Audio-based systems in the literature review:** Doukas et al. detect falls from fall sounds and patient motion. Principi et al. integrate audio signals in emergencies and support voice commands for home automation [3]. These use sound as a detection or command channel rather than as a check after a suspected fall, and the passage does not mention keypoints or pose for them [3].\n\n- **Pose-based systems:** Skeletal keypoints",
+   "input_tokens": 2654,
+   "output_tokens": 700,
+   "llm_calls": 1,
+   "seconds": 6.09,
+   "trace": {
+    "cited": [
+     3,
+     4,
+     5
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer correctly describes the YOLOv11 pose-estimation system with its voice check, but it misses the second system (improved YOLOv8 with BAM-HRNet) and claims no other system fits. All of its claims are supported by the passages, though the answer is truncated.",
+    "judge_tokens": 3508
+   }
+  },
+  {
+   "id": "q013",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How do the 2022 systematic review, the 2023 literature review and the 2026 review each organise fall detection approaches into categories?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "healthcare10010172::0009",
+     "doc_id": "healthcare10010172",
+     "score": 0.7904
+    },
+    {
+     "chunk_id": "healthcare10010172::0010",
+     "doc_id": "healthcare10010172",
+     "score": 0.7868
+    },
+    {
+     "chunk_id": "s23115212::0002",
+     "doc_id": "s23115212",
+     "score": 0.7721
+    },
+    {
+     "chunk_id": "healthcare10010172::0050",
+     "doc_id": "healthcare10010172",
+     "score": 0.7652
+    },
+    {
+     "chunk_id": "healthcare10010172::0000",
+     "doc_id": "healthcare10010172",
+     "score": 0.7648
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.3333333333333333,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "doc_recall": 0.6666666666666666
+   },
+   "answer": "I could not find enough evidence in the provided papers for the 2026 review, since none of the passages come from it. The passages also never state the publication year of the \"Pathway of Trends and Technologies\" review, so I can't confirm it is the 2022 one. Here is what the passages do show for the other two:\n\n- **Pathway of Trends and Technologies in Fall Detection (systematic review):** It groups publications by the underlying technology used to detect, predict or prevent falls [1][2], and it also breaks them down by publisher, such as Springer, Elsevier and IEEE [1]. The abstract adds that works are categorized by methodology, type and achievements [5]. Approaches are compared on sensitivity, specificity and accuracy [4].\n- **The Methods of Fall Detection: A Literature Review (Sensors 2023):** It sorts the 75 selected papers into eight categories: IoT-based, wearable device-based, cloud-based",
+   "input_tokens": 1989,
+   "output_tokens": 700,
+   "llm_calls": 1,
+   "seconds": 5.95,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 0,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer misses the reference's key facts: the 2022 review's three categories (wearable, camera-based, ambience), the 2026 review's pre-fall/post-fall split, and the 2023 review's seven categories (it lists eight, including kinematic signal-based, which is in the passage and not in the reference). It only partially covers the 2023 review, is cut off, and says nothing about the 2026 review, so it is largely wrong or incomplete. Its claims are all supported by the passages.",
+    "judge_tokens": 2833
+   }
+  },
+  {
+   "id": "q014",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How does the top-down HRNet-based fall detector differ from the YOLOv7-W6-Pose system in how people are detected and their pose estimated?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "fi16120472::0017",
+     "doc_id": "fi16120472",
+     "score": 0.8491
+    },
+    {
+     "chunk_id": "s25134128::0012",
+     "doc_id": "s25134128",
+     "score": 0.8468
+    },
+    {
+     "chunk_id": "s25134128::0010",
+     "doc_id": "s25134128",
+     "score": 0.8449
+    },
+    {
+     "chunk_id": "s25134128::0011",
+     "doc_id": "s25134128",
+     "score": 0.8418
+    },
+    {
+     "chunk_id": "fi16120472::0020",
+     "doc_id": "fi16120472",
+     "score": 0.8381
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   },
+   "answer": "**Top-down HRNet system:** It works in two stages. An improved YOLOv8 first finds each person and outputs bounding boxes, and then BAM-HRNet extracts the key points [2]. HRNet keeps high-resolution features throughout the network and fuses multiple scales, which the authors say improves pose accuracy and robustness [2]. The cost is a heavy reliance on the detector, since an inaccurate person detection hurts the later fall judgment [4]. The authors chose top-down because it should reduce key-point connection errors between people in crowded, occluded scenes [4].\n\n**YOLOv7-W6-Pose system:** The passages say only that the model supplies pose estimation, producing skeletons from which the fall algorithm analyzes key-point positions and orientation across consecutive frames [1][5]. Its thresholds adapt to each person's body proportions and key-point positions [5].\n\n**Gap:** I could not find evidence in the provided passages on how YOLOv7-W6-Pose detects people internally, for example whether detection and pose estimation happen in one step or two. A direct comparison on that point is therefore not supported by these passages.",
+   "input_tokens": 2959,
+   "output_tokens": 631,
+   "llm_calls": 1,
+   "seconds": 5.84,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer correctly describes the two-stage HRNet system (improved YOLOv8 then BAM-HRNet), but it omits the reported metrics and says it cannot determine that YOLOv7-W6-Pose does detection and pose estimation in a single pass, so the key contrast is missing; all of its claims are supported by the passages.",
+    "judge_tokens": 3841
+   }
+  },
+  {
+   "id": "q016",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "What drawbacks do the papers attribute to wearable and to environmental-sensor approaches to fall detection that motivate camera-based methods?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "healthcare10010172::0030",
+     "doc_id": "healthcare10010172",
+     "score": 0.8019
+    },
+    {
+     "chunk_id": "healthcare10010172::0027",
+     "doc_id": "healthcare10010172",
+     "score": 0.7986
+    },
+    {
+     "chunk_id": "s23146283::0003",
+     "doc_id": "s23146283",
+     "score": 0.7957
+    },
+    {
+     "chunk_id": "healthcare10010172::0023",
+     "doc_id": "healthcare10010172",
+     "score": 0.794
+    },
+    {
+     "chunk_id": "s23115212::0005",
+     "doc_id": "s23115212",
+     "score": 0.7917
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 0.0
+   },
+   "answer": "I could not find enough evidence in the provided papers to say that these drawbacks motivate camera-based methods. The passages never make that link, and they give almost no drawbacks for environmental (ambient) sensors.\n\n**Wearable drawbacks the passages do mention:**\n- Users tend to abandon the devices: 32% stop wearing them after 6 months and almost 50% after a year. The review therefore calls for work on style, cost, reliability and flexibility [1].\n- A single accelerometer has limitations, which one system tried to overcome by combining a magnetometer, gyroscope and accelerometer. That paper was also criticized for presenting its data poorly [5].\n- Some wearable systems need further miniaturization [5].\n- Another wearable-focused system was criticized for lacking discussion of detection and quantification [5].\n\n**Environmental or ambient sensors:**\n- Proximity sensors are named as an example of ambient sensors, but no drawbacks are given [2].\n- The only related limitation is that Wifall, a device-free wireless model, works effici",
+   "input_tokens": 2896,
+   "output_tokens": 700,
+   "llm_calls": 1,
+   "seconds": 5.75,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 0,
+    "faithfulness": 1,
+    "abstained": true,
+    "reason": "The question is answerable from the reference, but the system says the evidence is insufficient. It misses the key facts: wearables get forgotten or need recharging, smartphone carrying position hurts accuracy, and environmental sensors have high deployment costs and external interference. Most of its claims are supported by the passages, but the claim that the 'single accelerometer' paper was criticized for poor data presentation is only loosely tied to the text, and the answer is cut off mid-sentence.",
+    "judge_tokens": 3713
+   }
+  },
+  {
+   "id": "q017",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "Which processing stages and techniques does the 2021 review of vision-based fall detection systems cover, from preprocessing to tracking?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "s21030947::0018",
+     "doc_id": "s21030947",
+     "score": 0.8145
+    },
+    {
+     "chunk_id": "s21030947::0003",
+     "doc_id": "s21030947",
+     "score": 0.7939
+    },
+    {
+     "chunk_id": "s21030947::0005",
+     "doc_id": "s21030947",
+     "score": 0.7844
+    },
+    {
+     "chunk_id": "s21030947::0006",
+     "doc_id": "s21030947",
+     "score": 0.7843
+    },
+    {
+     "chunk_id": "healthcare10010172::0027",
+     "doc_id": "healthcare10010172",
+     "score": 0.7837
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   },
+   "answer": "The review's discussion describes a three-step pipeline, plus tracking and comparison sections [1]:\n\n1. **Preprocessing (Section 4.1):** optimizes the video signal as far as possible, though it is not always needed [1].\n2. **Characterization (Section 4.2):** abstracts image features into descriptors that describe what happens in the images [1].\n3. **Classification (Section 4.3):** uses those descriptors to tag an observed action as a fall or not, so help can be given quickly [1].\n4. **Tracking (Section 4.4):** some systems classify each frame's pose as fallen or not and ignore the fall motion itself. Systems that try to determine whether a movement is a fall rely on silhouette tracking as a basic support operation, implemented through different processes [1].\n\nThe review also compares classifying-algorithm performance (Section 4.5) and validation datasets (Section 4.6) [1].\n\nThe passages do not name the specific preprocessing, characterization, classification, or tracking techniques covered in these sections. The only technique details visible are a fragment of Table 1, which mentions Kinect skeleton joint tracking with bounding boxes, feature thresholds, and pixel clustering with background modeling [4]. Also, the passages do not state the review's publication year, so I cannot confirm that it is the 2021 one. Passage [4] only says it covers systems published 2015–2020.",
+   "input_tokens": 2499,
+   "output_tokens": 455,
+   "llm_calls": 1,
+   "seconds": 3.88,
+   "trace": {
+    "cited": [
+     1,
+     4
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer gets the overall pipeline right (preprocessing, characterization, classification, tracking, plus performance and dataset comparison) but omits the specific techniques in the reference (global/local/depth features, discriminative/generative models, tracking filters, deep learning); it states that the passages do not name them. Every claim is supported by the passages.",
+    "judge_tokens": 3398
+   }
+  },
+  {
+   "id": "q019",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "How do the fall detection reviews distinguish fall prediction from post-fall detection, and which sensors does the 2026 review tie to prediction?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "healthcare10010172::0054",
+     "doc_id": "healthcare10010172",
+     "score": 0.7534
+    },
+    {
+     "chunk_id": "healthcare10010172::0031",
+     "doc_id": "healthcare10010172",
+     "score": 0.7497
+    },
+    {
+     "chunk_id": "s26041192::0013",
+     "doc_id": "s26041192",
+     "score": 0.7401
+    },
+    {
+     "chunk_id": "healthcare10010172::0052",
+     "doc_id": "healthcare10010172",
+     "score": 0.7392
+    },
+    {
+     "chunk_id": "healthcare10010172::0005",
+     "doc_id": "healthcare10010172",
+     "score": 0.7364
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.4,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   },
+   "answer": "I could not find enough evidence in the provided papers to confirm which review is the \"2026\" one, because the passages give no publication years. Here is what they do say.\n\n**Prediction vs. detection**\n- In the Pathway review, prediction means continuously monitoring a person with wearable or non-wearable devices to estimate the probability of a fall in advance. It focuses on fall risk fact",
+   "input_tokens": 2456,
+   "output_tokens": 700,
+   "llm_calls": 1,
+   "seconds": 5.89,
+   "trace": {
+    "cited": [],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer correctly describes prediction as continuous monitoring to estimate fall probability in advance, and it is cut off before covering detection. It never names the EMG and IMU sensors that the 2026 review ties to prediction, and it declines to identify the 2026 review, so key facts are missing. The claims it does make are supported by the passages.",
+    "judge_tokens": 3029
+   }
+  },
+  {
+   "id": "q021",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "What advantages do the papers give for one-stage YOLO detectors in real-time fall monitoring?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "fi16120472::0005",
+     "doc_id": "fi16120472",
+     "score": 0.8146
+    },
+    {
+     "chunk_id": "fi16120472::0006",
+     "doc_id": "fi16120472",
+     "score": 0.8092
+    },
+    {
+     "chunk_id": "fi16120472::0003",
+     "doc_id": "fi16120472",
+     "score": 0.7958
+    },
+    {
+     "chunk_id": "fi16120472::0029",
+     "doc_id": "fi16120472",
+     "score": 0.7935
+    },
+    {
+     "chunk_id": "fi16120472::0039",
+     "doc_id": "fi16120472",
+     "score": 0.7899
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "doc_recall": 0.5
+   },
+   "answer": "Advantages the passages give for YOLO in real-time fall monitoring:\n\n- **Speed:** It handles an image in one forward pass, which makes it extremely fast and suitable for real-time use [3]. It treats detection as a single regression problem, using one network over the whole image, so processing is very fast [1]. This speed means caregivers are alerted without delay and can intervene quickly [2].\n- **Simultaneous detection and pose estimation:** It can detect people and estimate pose at the same time [3]. Combined with pose estimation, YOLOv7 allows detailed analysis of posture and movement, which helps separate routine actions from falls, even in poor lighting or with unusual camera angles [2].\n- **Accuracy:** The passages claim it reduces false positives and negatives, so caregivers are alerted mainly to genuine emergencies [1][2].\n- **Multiple objects:** It can handle several people and objects in one frame, and it distinguishes between them in cluttered settings [2].\n- **Practicality:** The passages cite simple implementation, good performance in low light, and low resource requirements. They describe it as the best balance of speed and efficiency compared with SSD and RetinaNet [1].\n- **YOLOv7 improvements:** Efficient CNNs, multi-scale detection, and augmentation-based training are said to improve speed, accuracy, and generalization [2].\n\nOne caveat: the limitations section says the pose-based system still needs substantial computing power, including GPUs. It also notes that false positives and negatives can still occur [5].",
+   "input_tokens": 3265,
+   "output_tokens": 506,
+   "llm_calls": 1,
+   "seconds": 4.54,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer covers the single forward pass, simultaneous detection and pose estimation, simple implementation, low-light performance and low resource needs. It omits the reference's point that one-stage detectors need less computation than two-stage ones, and it adds claims that the passages do support.",
+    "judge_tokens": 8712
+   }
+  },
+  {
+   "id": "q022",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What inference speed in frames per second does the improved YOLOv12 fall detection model reach on a Raspberry Pi 5?",
+   "answerable": false,
+   "retrieved": [
+    {
+     "chunk_id": "info17070684::0031",
+     "doc_id": "info17070684",
+     "score": 0.8109
+    },
+    {
+     "chunk_id": "app14199028::0037",
+     "doc_id": "app14199028",
+     "score": 0.808
+    },
+    {
+     "chunk_id": "info17070684::0030",
+     "doc_id": "info17070684",
+     "score": 0.8067
+    },
+    {
+     "chunk_id": "info17070684::0007",
+     "doc_id": "info17070684",
+     "score": 0.8061
+    },
+    {
+     "chunk_id": "info17070684::0003",
+     "doc_id": "info17070684",
+     "score": 0.8039
+    }
+   ],
+   "retrieval": null,
+   "answer": "I could not find enough evidence in the provided papers about performance on a Raspberry Pi 5. The passages report that the improved YOLOv12n model (WConv + CRA) runs at 443.0 FPS, slightly below the baseline's 453.2 FPS [1], but they do not say what hardware produced this figure. The only Raspberry Pi result is for a different model, FallNet, which reached 13 FPS on a Raspberry Pi 3B+ [4]. No passage gives a Raspberry Pi 5 measurement for the improved YOLOv12 model.",
+   "input_tokens": 2863,
+   "output_tokens": 188,
+   "llm_calls": 1,
+   "seconds": 2.55,
+   "trace": {
+    "cited": [
+     1,
+     4
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The answer clearly says no Raspberry Pi 5 measurement exists and asserts no specific figure for it; the 443.0 FPS and FallNet 13 FPS on a Raspberry Pi 3B+ claims match the passages, and the answer correctly notes the hardware for 443.0 FPS is not stated.",
+    "judge_tokens": 3451
+   }
+  },
+  {
+   "id": "q023",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "How accurately do vision-language models such as GPT-4V detect falls compared with YOLO-based detectors in these studies?",
+   "answerable": false,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0016",
+     "doc_id": "electronics13061141",
+     "score": 0.8261
+    },
+    {
+     "chunk_id": "fi16120472::0003",
+     "doc_id": "fi16120472",
+     "score": 0.822
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.8193
+    },
+    {
+     "chunk_id": "s23229069::0028",
+     "doc_id": "s23229069",
+     "score": 0.8136
+    },
+    {
+     "chunk_id": "fi17080324::0014",
+     "doc_id": "fi17080324",
+     "score": 0.8117
+    }
+   ],
+   "retrieval": null,
+   "answer": "I could not find enough evidence in the provided papers to compare vision-language models such as GPT-4V with YOLO-based detectors. None of the passages mention GPT-4V or any other vision-language model, so no comparison can be drawn from them.\n\nThe passages only report results for conventional detectors:\n- ESD-YOLO reached 84.2% accuracy, 88.7 mAP0.5, and 62.5% mAP0.5:0.95. It was compared against YOLO variants, SSD, and Faster R-CNN [3].\n- CGNS-YOLO reached 91.3% mAP, 90.4% precision, and 89.1% recall. It was compared against lightweight YOLO models and Faster R-CNN [4].\n\nTo answer your question, the papers would need to report fall-detection results for a vision-language model on the same or a comparable dataset.",
+   "input_tokens": 3106,
+   "output_tokens": 277,
+   "llm_calls": 1,
+   "seconds": 2.66,
+   "trace": {
+    "cited": [
+     3,
+     4
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The answer says the papers have no evidence on GPT-4V or other vision-language models and does not invent a comparison. The ESD-YOLO and CGNS-YOLO figures it cites match the passages.",
+    "judge_tokens": 3735
+   }
+  },
+  {
+   "id": "q024",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What mAP does the best YOLO-based fall detector in these papers achieve on the CAUCAFall dataset?",
+   "answerable": false,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.8052
+    },
+    {
+     "chunk_id": "electronics13061141::0016",
+     "doc_id": "electronics13061141",
+     "score": 0.8043
+    },
+    {
+     "chunk_id": "electronics13061141::0003",
+     "doc_id": "electronics13061141",
+     "score": 0.7963
+    },
+    {
+     "chunk_id": "fi16120472::0005",
+     "doc_id": "fi16120472",
+     "score": 0.796
+    },
+    {
+     "chunk_id": "electronics13061141::0014",
+     "doc_id": "electronics13061141",
+     "score": 0.7932
+    }
+   ],
+   "retrieval": null,
+   "answer": "I could not find enough evidence in the provided papers to answer this. None of the passages mention the CAUCAFall dataset or report results on it.\n\nThe ESD-YOLO paper trains and tests on its own combined dataset, built from the UR Fall Detection Dataset, the Fall Detection Dataset, and internet images [5]. On that data, ESD-YOLO reaches an mAP0.5 of 88.7% and an mAP0.5:0.95 of 62.5% [1], but those numbers do not transfer to CAUCAFall. The other paper (YOLOv7-W6-Pose) appears only in an introductory passage that gives no mAP results [4]. To answer, I would need results from a paper that evaluates a YOLO-based detector on CAUCAFall.",
+   "input_tokens": 2715,
+   "output_tokens": 254,
+   "llm_calls": 1,
+   "seconds": 2.65,
+   "trace": {
+    "cited": [
+     1,
+     4,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The answer says the papers don't mention CAUCAFall and gives no CAUCAFall mAP. The ESD-YOLO figures it cites (88.7% mAP0.5, 62.5% mAP0.5:0.95) match passage [1] and are explicitly marked as not transferable.",
+    "judge_tokens": 3563
+   }
+  },
+  {
+   "id": "q026",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What accuracy does a TimeSformer or VideoMAE video transformer reach on fall detection in these studies?",
+   "answerable": false,
+   "retrieved": [
+    {
+     "chunk_id": "healthcare10010172::0035",
+     "doc_id": "healthcare10010172",
+     "score": 0.755
+    },
+    {
+     "chunk_id": "electronics13061141::0013",
+     "doc_id": "electronics13061141",
+     "score": 0.7544
+    },
+    {
+     "chunk_id": "s23115212::0013",
+     "doc_id": "s23115212",
+     "score": 0.7497
+    },
+    {
+     "chunk_id": "fi17080324::0040",
+     "doc_id": "fi17080324",
+     "score": 0.7463
+    },
+    {
+     "chunk_id": "app8101995::0049",
+     "doc_id": "app8101995",
+     "score": 0.7459
+    }
+   ],
+   "retrieval": null,
+   "answer": "I could not find enough evidence in the provided papers. None of the passages mention TimeSformer or VideoMAE, or video transformers in general, for fall detection. The reported accuracies come from other approaches:\n\n- A YOLO-based real-time monitoring system reached 97.5% accuracy, with 98.1% recall and 97.17% precision [4].\n- The image-based IFADS system reached 95.96% accuracy, with 93.94% precision and 100% recall [5].\n\nThe other passages describe metrics, smartphone-based methods, and risk assessment, but give no video-transformer results [1][2][3].",
+   "input_tokens": 2473,
+   "output_tokens": 198,
+   "llm_calls": 1,
+   "seconds": 2.58,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The answer clearly says the passages give no evidence on TimeSformer or VideoMAE. The YOLO (97.5%) and IFADS (95.96%) figures are clearly attributed to other methods and match passages [4] and [5], so they do not pass as an answer.",
+    "judge_tokens": 3039
+   }
+  },
+  {
+   "id": "q028",
+   "type": "comparison",
+   "split": "dev",
+   "question": "Which papers in the corpus focus on improving YOLOv5, YOLOv7, YOLOv8, and YOLOv12, respectively, for fall detection?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "s23229069::0006",
+     "doc_id": "s23229069",
+     "score": 0.8158
+    },
+    {
+     "chunk_id": "app14199028::0035",
+     "doc_id": "app14199028",
+     "score": 0.8025
+    },
+    {
+     "chunk_id": "s23229069::0003",
+     "doc_id": "s23229069",
+     "score": 0.7998
+    },
+    {
+     "chunk_id": "info17070684::0006",
+     "doc_id": "info17070684",
+     "score": 0.7963
+    },
+    {
+     "chunk_id": "info17070684::0016",
+     "doc_id": "info17070684",
+     "score": 0.7933
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.25,
+    "precision": 0.4,
+    "mrr": 1.0,
+    "doc_recall": 0.5
+   },
+   "answer": "I could not find enough evidence in the provided papers to cover all four versions. Nothing in the passages addresses YOLOv7, and YOLOv8 appears only in a cited work.\n\n- **YOLOv5:** Two papers fit. \"A Lightweight Human Fall Detection Network\" aims to cut FLOPs, parameters and model size in YOLOv5 while keeping recognition performance [1]. \"Elderly Fall Detection in Complex Environment Based on Improved YOLOv5s and LSTM\" uses an improved YOLOv5s with a fall-labeled dataset [2].\n- **YOLOv12:** \"A Lightweight and Efficient Deep Learning Model Based on Improved YOLOv12 for Fall Detection in College Sport Activities\" adds WConv in the backbone and CRA in the neck [5].\n- **YOLOv7:** No passage mentions it.\n- **YOLOv8:** The only mention is FallNet, built on YOLOv8n-pose, which is described in the YOLOv12 paper's literature review [4]. That is a cited work, not a paper in the provided set, so I cannot confirm it as a corpus paper.",
+   "input_tokens": 2760,
+   "output_tokens": 674,
+   "llm_calls": 1,
+   "seconds": 5.54,
+   "trace": {
+    "cited": [
+     1,
+     2,
+     4,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 1,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer correctly identifies the YOLOv5 papers and the YOLOv12 paper, but it misses the YOLOv7 paper (YOLOv7-W6-Pose) and the improved YOLOv8 paper that the reference lists, and says no evidence exists for them. Every claim it does make is supported by the passages.",
+    "judge_tokens": 3602
+   }
+  },
+  {
+   "id": "q029",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In video-based human activity recognition, how does a dynamic Bayesian network differ from a hidden Markov model in its treatment of the state space, and what is the tradeoff?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "computers2020088::0039",
+     "doc_id": "computers2020088",
+     "score": 0.8598
+    },
+    {
+     "chunk_id": "computers2020088::0043",
+     "doc_id": "computers2020088",
+     "score": 0.8597
+    },
+    {
+     "chunk_id": "computers2020088::0040",
+     "doc_id": "computers2020088",
+     "score": 0.8229
+    },
+    {
+     "chunk_id": "computers2020088::0037",
+     "doc_id": "computers2020088",
+     "score": 0.8066
+    },
+    {
+     "chunk_id": "computers2020088::0038",
+     "doc_id": "computers2020088",
+     "score": 0.7988
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   },
+   "answer": "An HMM uses a single-layer stochastic process over hidden states, whereas a DBN relaxes this assumption by allowing the state space to take a factored form [1]. In fact, an HMM is a special case of a DBN with a fixed inference-graph structure [2]. A DBN is a Bayesian network whose same structure is unrolled along the time axis [2].\n\nThe tradeoff is that a DBN gives a more general system model, but at higher complexity and computational cost [1]. The review also names the need for very long training time as a main drawback of DBNs [2]. One DBN variant, CHDS-DBN, offsets some of this by decomposing motion, which gives a low-dimensional feature space and a small state space [2].",
+   "input_tokens": 2620,
+   "output_tokens": 233,
+   "llm_calls": 1,
+   "seconds": 2.97,
+   "trace": {
+    "cited": [
+     1,
+     2
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer matches the reference (factored state space vs single-layer process; more general model at higher complexity and computation cost), and its extra claims are all supported by passages 1 and 2.",
+    "judge_tokens": 3222
+   }
+  },
+  {
+   "id": "q031",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the 2020 depth-video fall detection study by Yuxi Chen and colleagues that compared three CNN architectures, what sensitivity and specificity did the AlexNet model reach?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "info17070684::0004",
+     "doc_id": "info17070684",
+     "score": 0.7927
+    },
+    {
+     "chunk_id": "s23229069::0004",
+     "doc_id": "s23229069",
+     "score": 0.7917
+    },
+    {
+     "chunk_id": "s25134128::0033",
+     "doc_id": "s25134128",
+     "score": 0.7824
+    },
+    {
+     "chunk_id": "info17070684::0007",
+     "doc_id": "info17070684",
+     "score": 0.7786
+    },
+    {
+     "chunk_id": "s23229069::0010",
+     "doc_id": "s23229069",
+     "score": 0.7782
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 0.0
+   },
+   "answer": "I could not find enough evidence in the provided papers. None of the passages mention a 2020 depth-video fall detection study by Yuxi Chen and colleagues, a comparison of three CNN architectures, or AlexNet sensitivity and specificity figures. The only mentions of a \"Chen\" concern work refining YOLOv5s with SENet attention modules [2] and work merging convolutional and BN layers [2], and neither reports those metrics.",
+   "input_tokens": 2769,
+   "output_tokens": 146,
+   "llm_calls": 1,
+   "seconds": 2.77,
+   "trace": {
+    "cited": [
+     2
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 0,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The question is answerable per the reference (AlexNet 86.84% sensitivity, 98.41% specificity), but the system refused to answer; its claims about the passages are accurate.",
+    "judge_tokens": 3322
+   }
+  },
+  {
+   "id": "q032",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the IFADS image-based fall detection system for elderly people, what height ratio relative to the person's earlier standing height is used as the threshold for declaring that a walking person has fallen, and why is it set slightly below the heel-sit ratio?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "app8101995::0040",
+     "doc_id": "app8101995",
+     "score": 0.8664
+    },
+    {
+     "chunk_id": "app8101995::0028",
+     "doc_id": "app8101995",
+     "score": 0.865
+    },
+    {
+     "chunk_id": "app8101995::0015",
+     "doc_id": "app8101995",
+     "score": 0.8553
+    },
+    {
+     "chunk_id": "app8101995::0016",
+     "doc_id": "app8101995",
+     "score": 0.8502
+    },
+    {
+     "chunk_id": "app8101995::0050",
+     "doc_id": "app8101995",
+     "score": 0.8373
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   },
+   "answer": "The threshold is 5.5/8 of the person's height measured 1.5 s earlier. If the current height is at or below that, IFADS declares a fall [2]. The earlier height is used as the person's normal height because a fall usually takes about 1.5 s [2].\n\nIt sits below the heel-sit ratio for two reasons [2][4]:\n- A heel sit (bent thigh and shank, straight back) gives roughly 6/8 of standing height [2].\n- A person who falls is in pain and bends the back instead of keeping it straight. That lowers the height by about half a head more than a heel sit [2].\n\nThis follows from the human model, where the body is 8 head lengths tall. Falling or kneeling should shrink the part below the navel (five head lengths) by over half, so the height drops to under (3 + 2.5)/8 = 5.5/8 of the original [4].",
+   "input_tokens": 2279,
+   "output_tokens": 281,
+   "llm_calls": 1,
+   "seconds": 3.09,
+   "trace": {
+    "cited": [
+     2,
+     4
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer gives the 5.5/8 threshold relative to the height 1.5 s earlier, plus the ~6/8 heel-sit ratio and the back-bending-from-pain explanation (about half a head), matching the reference and supported by passages [2] and [4].",
+    "judge_tokens": 2986
+   }
+  },
+  {
+   "id": "q033",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the evaluation of the YOLOv7-W6-Pose elderly fall detection system, how many fall events did the model fail to detect, and how many times did it raise a false alarm?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "fi16120472::0017",
+     "doc_id": "fi16120472",
+     "score": 0.8214
+    },
+    {
+     "chunk_id": "fi16120472::0009",
+     "doc_id": "fi16120472",
+     "score": 0.8144
+    },
+    {
+     "chunk_id": "fi16120472::0013",
+     "doc_id": "fi16120472",
+     "score": 0.8073
+    },
+    {
+     "chunk_id": "fi16120472::0039",
+     "doc_id": "fi16120472",
+     "score": 0.8055
+    },
+    {
+     "chunk_id": "fi16120472::0029",
+     "doc_id": "fi16120472",
+     "score": 0.8045
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   },
+   "answer": "I could not find enough evidence in the provided papers to give these counts. The passages describe the evaluation procedure: online videos, the Le2i fall dataset, and webcam recordings [5]. They say only that early results were \"promising\" and showed high accuracy [5]. None of them report numbers of missed falls (false negatives) or false alarms (false positives).\n\nThe limitations section says that false positives and false negatives can still occur, without quantifying them [4]. It also notes that exercise on a floor mat was not tested for false alarms [4]. To answer, I would need the Results section, with a confusion matrix or per-dataset detection counts.",
+   "input_tokens": 2458,
+   "output_tokens": 203,
+   "llm_calls": 1,
+   "seconds": 2.41,
+   "trace": {
+    "cited": [
+     4,
+     5
+    ],
+    "abstained": true
+   },
+   "judge": {
+    "correctness": 0,
+    "faithfulness": 2,
+    "abstained": true,
+    "reason": "The question is answerable (reference: 2 missed falls, 3 false alarms), but the system refused to give counts; its description of the passages is accurate and supported.",
+    "judge_tokens": 3007
+   }
+  },
+  {
+   "id": "q034",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the lightweight CGNS YOLO fall detection model built on YOLOv5s, at roughly which training epoch do the loss values level off, and what does that indicate about training?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "s23229069::0025",
+     "doc_id": "s23229069",
+     "score": 0.8622
+    },
+    {
+     "chunk_id": "s23229069::0028",
+     "doc_id": "s23229069",
+     "score": 0.8197
+    },
+    {
+     "chunk_id": "electronics13061141::0015",
+     "doc_id": "electronics13061141",
+     "score": 0.8149
+    },
+    {
+     "chunk_id": "s23229069::0030",
+     "doc_id": "s23229069",
+     "score": 0.8099
+    },
+    {
+     "chunk_id": "s23229069::0029",
+     "doc_id": "s23229069",
+     "score": 0.809
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   },
+   "answer": "The loss values level off at about the 20th epoch. The authors read this as a sign that the model converged effectively and did not overfit during training [1]. (Accuracy takes longer, reaching a plateau around epoch 50 [1].)",
+   "input_tokens": 2808,
+   "output_tokens": 76,
+   "llm_calls": 1,
+   "seconds": 2.16,
+   "trace": {
+    "cited": [
+     1
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer matches the reference (about epoch 20, effective convergence, no overfitting), and the extra note about accuracy plateauing near epoch 50 is supported by passage [1].",
+    "judge_tokens": 3224
+   }
+  },
+  {
+   "id": "q035",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the HRNet design for human keypoint detection, what resolution does the fourth parallel branch operate at, and why is it added at the final stage?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "a18080533::0010",
+     "doc_id": "a18080533",
+     "score": 0.8454
+    },
+    {
+     "chunk_id": "a18080533::0023",
+     "doc_id": "a18080533",
+     "score": 0.8363
+    },
+    {
+     "chunk_id": "a18080533::0011",
+     "doc_id": "a18080533",
+     "score": 0.8242
+    },
+    {
+     "chunk_id": "a18080533::0007",
+     "doc_id": "a18080533",
+     "score": 0.8184
+    },
+    {
+     "chunk_id": "a18080533::0030",
+     "doc_id": "a18080533",
+     "score": 0.798
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "doc_recall": 1.0
+   },
+   "answer": "The fourth branch runs at 1/32 resolution [3]. It is introduced in Stage 4, where multi-scale fusion is applied again across all four branches [3]. Its purpose is to let the network capture the broadest semantic context, while the high-resolution branch still retains precise spatial localization [3]. The earlier branches sit at 1/4, 1/8, and 1/16 resolution [1][3].",
+   "input_tokens": 2668,
+   "output_tokens": 134,
+   "llm_calls": 1,
+   "seconds": 1.96,
+   "trace": {
+    "cited": [
+     1,
+     3
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer gives 1/32 resolution and the rationale (broadest semantic context, with the high-resolution branch keeping precise localization through four-branch fusion), matching the reference. Passages [1] and [3] support every claim, including the 1/4, 1/8 and 1/16 resolutions of the earlier branches.",
+    "judge_tokens": 3210
+   }
+  },
+  {
+   "id": "q036",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In a YOLOv8-based fall detection model for elderly people in complex scenes, how does the proposed EASlideloss modify the existing sliding-window loss, and what is the purpose of that modification?",
+   "answerable": true,
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0011",
+     "doc_id": "electronics13061141",
+     "score": 0.8591
+    },
+    {
+     "chunk_id": "fi17080324::0046",
+     "doc_id": "fi17080324",
+     "score": 0.8489
+    },
+    {
+     "chunk_id": "electronics13061141::0017",
+     "doc_id": "electronics13061141",
+     "score": 0.8414
+    },
+    {
+     "chunk_id": "app14199028::0037",
+     "doc_id": "app14199028",
+     "score": 0.8398
+    },
+    {
+     "chunk_id": "electronics13061141::0000",
+     "doc_id": "electronics13061141",
+     "score": 0.8321
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   },
+   "answer": "EASlideloss builds on Slideloss by combining it with an exponential moving average (EMA). The EMA weights the time series of values, so sudden changes in the adaptive threshold have less effect on the loss [1].\n\nSlideloss itself uses a sliding-window mechanism that adaptively learns a threshold µ separating positive and negative samples. It gives higher weights near µ, which amplifies the loss on hard or misclassified samples [1].\n\nThe purpose of the EMA modification is to stabilize the loss against abrupt threshold shifts and to improve the model's accuracy and reliability [1]. The broader aim of the loss is to handle sample imbalance, where fall instances are fewer than non-fall ones, and to make the model focus more on hard samples [1][5]. In the ablation study, replacing YOLOv8's BCE loss with EASlideloss raised recall by 5.3% and mAP0.5:0.95 by 0.3% [3].",
+   "input_tokens": 3284,
+   "output_tokens": 313,
+   "llm_calls": 1,
+   "seconds": 3.14,
+   "trace": {
+    "cited": [
+     1,
+     3,
+     5
+    ],
+    "abstained": false
+   },
+   "judge": {
+    "correctness": 2,
+    "faithfulness": 2,
+    "abstained": false,
+    "reason": "The answer matches the reference: Slideloss combined with EMA to weight the time series, reducing the impact of sudden threshold changes and improving accuracy and reliability. The extra details (Slideloss mechanism, sample imbalance, ablation recall +5.3% and mAP0.5:0.95 +0.3%) are all supported by passages [1], [3] and [5].",
+    "judge_tokens": 4041
+   }
+  }
+ ],
+ "rejudged_with": "claude-sonnet-5-5"
+}

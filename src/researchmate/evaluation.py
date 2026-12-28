@@ -23,6 +23,15 @@ SPLITS = ("dev", "test")
 REQUIRED = ("id", "type", "split", "question", "reference_answer", "answerable", "evidence")
 
 
+def item_fingerprint(item: dict) -> str:
+    """Hash of everything that defines a question (text, reference answer, labels). Stored in every run so
+    that two runs can be compared only on questions that did not change in between."""
+    import hashlib
+    keys = ("question", "reference_answer", "answerable", "evidence", "absent_terms")
+    blob = json.dumps({k: item.get(k) for k in keys}, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:12]
+
+
 # ------------------------------------------------------------------ matching
 def norm_text(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
@@ -32,8 +41,14 @@ def contains_phrase(text: str, phrase: str) -> bool:
     return f" {norm_text(phrase)} " in f" {norm_text(text)} "
 
 
+def phrases(ev: dict) -> list[str]:
+    """must_contain may be one phrase or a list of acceptable alternatives (any one is enough)."""
+    m = ev["must_contain"]
+    return [m] if isinstance(m, str) else list(m)
+
+
 def chunk_matches(chunk: dict, ev: dict) -> bool:
-    return chunk["doc_id"] == ev["doc_id"] and contains_phrase(chunk["text"], ev["must_contain"])
+    return chunk["doc_id"] == ev["doc_id"] and any(contains_phrase(chunk["text"], p) for p in phrases(ev))
 
 
 # --------------------------------------------------------------- golden set
@@ -90,11 +105,18 @@ def validate_golden(items: list[dict], chunks: list[dict]) -> list[str]:
                 if e.get("doc_id") not in doc_ids:
                     p(f"evidence doc_id {e.get('doc_id')!r} not in corpus")
                     continue
-                phrase = e.get("must_contain", "")
-                if not 1 <= len(phrase.split()) <= 8:
-                    p(f"must_contain must be 1-8 words: {phrase!r}")
-                elif not any(chunk_matches(c, e) for c in chunks):
-                    p(f"must_contain {phrase!r} not found in any chunk of {e['doc_id']} (typo? or only in a table?)")
+                alts = phrases(e) if "must_contain" in e else []
+                if not alts:
+                    p("evidence item without must_contain")
+                    continue
+                too_long = [ph for ph in alts if not 1 <= len(ph.split()) <= 8]
+                for ph in too_long:
+                    p(f"must_contain must be 1-8 words: {ph!r}")
+                # with alternatives, one occurring phrase is enough (the paper may only use one wording)
+                if not too_long and not any(c["doc_id"] == e["doc_id"] and contains_phrase(c["text"], ph)
+                                            for c in chunks for ph in alts):
+                    p(f"must_contain {alts if len(alts) > 1 else alts[0]!r} not found in any chunk of {e['doc_id']} "
+                      f"(typo? or only in a table?)")
             if it["type"] == "comparison" and len({e.get("doc_id") for e in ev}) < 2:
                 p("comparison questions need evidence from at least 2 different papers")
     return problems
@@ -164,14 +186,27 @@ def build_judge_prompt(item: dict, answer: str, context: str) -> str:
     return JUDGE_TEMPLATE.format(question=item["question"], reference_block=ref, context=context, answer=answer)
 
 
+def _as_bool(v) -> bool:
+    if isinstance(v, str):
+        return v.strip().lower() in ("true", "yes", "1")
+    return bool(v)
+
+
+def _as_score(v) -> int:
+    f = float(v)
+    if f != int(f):
+        raise ValueError(f"non-integer score {v!r}")
+    return int(f)
+
+
 def parse_judge(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.DOTALL)
     if not m:
         return {"error": f"no JSON in judge output: {text[:80]!r}"}
     try:
         d = json.loads(m.group(0))
-        out = {"correctness": int(d["correctness"]), "faithfulness": int(d["faithfulness"]),
-               "abstained": bool(d["abstained"]), "reason": str(d.get("reason", ""))}
+        out = {"correctness": _as_score(d["correctness"]), "faithfulness": _as_score(d["faithfulness"]),
+               "abstained": _as_bool(d["abstained"]), "reason": str(d.get("reason", ""))}
     except (ValueError, KeyError, TypeError) as e:
         return {"error": f"bad judge JSON ({e}): {text[:80]!r}"}
     if out["correctness"] not in (0, 1, 2) or out["faithfulness"] not in (0, 1, 2):
@@ -180,16 +215,49 @@ def parse_judge(text: str) -> dict:
 
 
 def judge_answer(llm, model: str, item: dict, answer: str, context: str) -> dict:
-    comp = llm.complete(model, JUDGE_SYSTEM, build_judge_prompt(item, answer, context), max_tokens=300)
-    out = parse_judge(comp.text)
-    out["judge_tokens"] = comp.input_tokens + comp.output_tokens
+    """Ask the judge; if its reply is not valid JSON, ask once more. Failures keep the raw text."""
+    prompt = build_judge_prompt(item, answer, context)
+    tokens, raw, out = 0, "", {}
+    for attempt in range(2):
+        user = prompt if attempt == 0 else prompt + "\n\nYour previous reply was not valid JSON. Reply with ONLY the JSON object."
+        comp = llm.complete(model, JUDGE_SYSTEM, user, max_tokens=400)
+        tokens += comp.input_tokens + comp.output_tokens
+        out = parse_judge(comp.text)
+        if "error" not in out:
+            break
+        raw = comp.text[:400]
+    out["judge_tokens"] = tokens
+    if "error" in out:
+        out["raw"] = raw                      # so a failed verdict can be diagnosed instead of guessed at
     return out
+
+
+# ------------------------------------------------------------------ diagnosis
+def diagnose(result: dict) -> str:
+    """Why did this question go wrong? One label per question, so failures can be counted and attacked."""
+    if "error" in result:
+        return "SYSTEM-ERROR"
+    j = result.get("judge")
+    if j is None:
+        return "NOT-JUDGED"
+    if "error" in j:
+        return "JUDGE-ERROR"
+    if not result["answerable"]:
+        return "OK-refused" if j["abstained"] else "BAD-answered-unanswerable"
+    if j["correctness"] == 2:
+        return "OK"
+    ret = result["retrieval"]
+    if ret["hit"] == 0:
+        return "RETRIEVAL-MISS (refused)" if j["abstained"] else "RETRIEVAL-MISS (answered wrong)"
+    if ret["recall"] < 1:
+        return "PARTIAL-EVIDENCE"
+    return "FOUND-BUT-REFUSED" if j["abstained"] else "GENERATION-GAP"
 
 
 # ------------------------------------------------------------ evaluation loop
 def _one(system, item, k, llm, judge_model, retrieval_only):
     res = {"id": item["id"], "type": item["type"], "split": item["split"], "question": item["question"],
-           "answerable": item["answerable"]}
+           "answerable": item["answerable"], "item_sha": item_fingerprint(item)}
     try:
         if retrieval_only:
             retrieved = system.retrieve_only(item["question"], k)

@@ -123,3 +123,55 @@ def test_evaluate_isolates_errors_and_summarizes():
 def test_retrieval_only_mode_needs_no_llm():
     res = evaluate(FakeSystem(), [item()], k=3, retrieval_only=True)
     assert res[0]["retrieval"]["hit"] == 1 and "judge" not in res[0]
+
+
+# ------------------------------------------------ judge robustness and failure diagnosis
+from researchmate.evaluation import diagnose, judge_answer  # noqa: E402
+from researchmate.llm import Completion  # noqa: E402
+
+
+def test_parse_judge_handles_string_booleans_and_numeric_strings():
+    out = parse_judge('{"correctness": "2", "faithfulness": 1.0, "abstained": "false", "reason": "ok"}')
+    assert out["correctness"] == 2 and out["faithfulness"] == 1 and out["abstained"] is False   # bool("false") is True!
+    assert "error" in parse_judge('{"correctness": 1.5, "faithfulness": 1, "abstained": false}')
+
+
+class FlakyJudge:
+    def __init__(self, replies):
+        self.replies, self.calls = list(replies), []
+
+    def complete(self, model, system, user, max_tokens=0, temperature=0.0):
+        self.calls.append(user)
+        return Completion(self.replies.pop(0), 40, 10, 0.1)
+
+
+def test_judge_retries_once_then_keeps_the_raw_reply():
+    good = '{"correctness": 2, "faithfulness": 2, "abstained": false, "reason": "ok"}'
+    j = FlakyJudge(["The answer looks right to me.", good])
+    out = judge_answer(j, "m", item(), "ans", "ctx")
+    assert out["correctness"] == 2 and out["judge_tokens"] == 100 and len(j.calls) == 2
+    assert "ONLY the JSON" in j.calls[1]
+
+    bad = judge_answer(FlakyJudge(["no json here", "still none"]), "m", item(), "ans", "ctx")
+    assert "error" in bad and bad["raw"] == "still none"
+
+
+def _res(answerable=True, hit=1, recall=1.0, corr=2, abstained=False, **kw):
+    r = {"id": "x", "type": "single_fact", "answerable": answerable,
+         "retrieval": {"hit": hit, "recall": recall, "mrr": 1.0, "precision": 0.2, "doc_recall": 1.0},
+         "judge": {"correctness": corr, "faithfulness": 2, "abstained": abstained, "reason": ""}}
+    r.update(kw)
+    return r
+
+
+def test_diagnose_labels():
+    assert diagnose(_res()) == "OK"
+    assert diagnose(_res(hit=0, recall=0, corr=0, abstained=True)) == "RETRIEVAL-MISS (refused)"
+    assert diagnose(_res(hit=0, recall=0, corr=0)) == "RETRIEVAL-MISS (answered wrong)"
+    assert diagnose(_res(recall=0.5, corr=1)) == "PARTIAL-EVIDENCE"
+    assert diagnose(_res(corr=1)) == "GENERATION-GAP"
+    assert diagnose(_res(corr=0, abstained=True)) == "FOUND-BUT-REFUSED"
+    assert diagnose(_res(answerable=False, retrieval=None, abstained=True)) == "OK-refused"
+    assert diagnose(_res(answerable=False, retrieval=None, corr=0)) == "BAD-answered-unanswerable"
+    assert diagnose(_res(judge={"error": "bad"})) == "JUDGE-ERROR"
+    assert diagnose({"id": "x", "error": "boom"}) == "SYSTEM-ERROR"

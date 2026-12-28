@@ -112,6 +112,7 @@ def chunk_document(parsed: dict, meta: dict, params: dict | None = None) -> list
                 "chunk_id": f"{meta['doc_id']}::{idx:04d}",
                 "doc_id": meta["doc_id"], "doi": meta["doi"], "title": meta["title"],
                 "cluster": meta["cluster"], "role": meta["role"],
+                "year": meta.get("year", ""), "venue": meta.get("venue", ""),
                 "license": meta["license"], "snippet_policy": meta["snippet_policy"],
                 "section": section,
                 "page_start": min(u.page_start for u in ch), "page_end": max(u.page_end for u in ch),
