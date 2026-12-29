@@ -1,0 +1,1166 @@
+{
+ "name": "r_hybrid",
+ "created_utc": "20261228-151913",
+ "system": "naive_dense",
+ "split": "dev",
+ "k": 5,
+ "retrieval_only": true,
+ "settings": {
+  "retrieval": {
+   "embedding_model": "BAAI/bge-small-en-v1.5",
+   "query_prefix": "Represent this sentence for searching relevant passages: ",
+   "top_k": 5,
+   "embed_metadata": false,
+   "max_per_doc": null,
+   "mode": "hybrid",
+   "pool": 30,
+   "rrf_k": 60,
+   "rerank": false,
+   "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2"
+  },
+  "models": {
+   "fast": "claude-haiku-5-5",
+   "strong": "claude-sonnet-5-5",
+   "generator": "claude-sonnet-5-5",
+   "judge": "claude-sonnet-5-5"
+  },
+  "generation": {
+   "max_tokens": 1200,
+   "prompt_version": "v2",
+   "context_metadata": false
+  },
+  "chunking": {}
+ },
+ "corpus": {
+  "chunks_sha": "9c39e4aea2229031",
+  "n_chunks": 881,
+  "matches_freeze": true
+ },
+ "golden_sha": "522ec1e296a7db2e",
+ "summary": {
+  "single_fact": {
+   "n": 10,
+   "errors": 0,
+   "hit": 0.8,
+   "recall": 0.8,
+   "precision": 0.22,
+   "mrr": 0.5583333333333333,
+   "doc_recall": 1.0,
+   "correctness": null,
+   "faithfulness": null,
+   "abstain": null,
+   "judge_errors": 0,
+   "in_tokens": null,
+   "out_tokens": null,
+   "seconds": null
+  },
+  "comparison": {
+   "n": 7,
+   "errors": 0,
+   "hit": 0.8571428571428571,
+   "recall": 0.4880952380952381,
+   "precision": 0.4857142857142857,
+   "mrr": 0.6190476190476191,
+   "doc_recall": 0.7738095238095238,
+   "correctness": null,
+   "faithfulness": null,
+   "abstain": null,
+   "judge_errors": 0,
+   "in_tokens": null,
+   "out_tokens": null,
+   "seconds": null
+  },
+  "synthesis": {
+   "n": 4,
+   "errors": 0,
+   "hit": 0.5,
+   "recall": 0.5,
+   "precision": 0.2,
+   "mrr": 0.14583333333333331,
+   "doc_recall": 1.0,
+   "correctness": null,
+   "faithfulness": null,
+   "abstain": null,
+   "judge_errors": 0,
+   "in_tokens": null,
+   "out_tokens": null,
+   "seconds": null
+  },
+  "unanswerable": {
+   "n": 4,
+   "errors": 0,
+   "hit": null,
+   "recall": null,
+   "precision": null,
+   "mrr": null,
+   "doc_recall": null,
+   "correctness": null,
+   "faithfulness": null,
+   "abstain": null,
+   "judge_errors": 0,
+   "in_tokens": null,
+   "out_tokens": null,
+   "seconds": null
+  },
+  "ANSWERABLE": {
+   "n": 21,
+   "errors": 0,
+   "hit": 0.7619047619047619,
+   "recall": 0.6388888888888888,
+   "precision": 0.3047619047619048,
+   "mrr": 0.5,
+   "doc_recall": 0.9246031746031746,
+   "correctness": null,
+   "faithfulness": null,
+   "abstain": null,
+   "judge_errors": 0,
+   "in_tokens": null,
+   "out_tokens": null,
+   "seconds": null
+  },
+  "ALL": {
+   "n": 25,
+   "errors": 0,
+   "hit": 0.7619047619047619,
+   "recall": 0.6388888888888888,
+   "precision": 0.3047619047619048,
+   "mrr": 0.5,
+   "doc_recall": 0.9246031746031746,
+   "correctness": null,
+   "faithfulness": null,
+   "abstain": null,
+   "judge_errors": 0,
+   "in_tokens": null,
+   "out_tokens": null,
+   "seconds": null
+  }
+ },
+ "results": [
+  {
+   "id": "q001",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "Which three components does ESD-YOLO add to the YOLOv8 baseline to improve fall detection in complex scenes?",
+   "answerable": true,
+   "item_sha": "395dc73bb65a",
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.0325
+    },
+    {
+     "chunk_id": "electronics13061141::0006",
+     "doc_id": "electronics13061141",
+     "score": 0.0323
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.0315
+    },
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.0308
+    },
+    {
+     "chunk_id": "electronics13061141::0020",
+     "doc_id": "electronics13061141",
+     "score": 0.0308
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.6,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q002",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "By how much does ESD-YOLO improve mAP@0.5 over the YOLOv8 baseline on the authors' fall dataset, and what value does it reach?",
+   "answerable": true,
+   "item_sha": "4ea2b226f178",
+   "retrieved": [
+    {
+     "chunk_id": "s25134128::0032",
+     "doc_id": "s25134128",
+     "score": 0.0325
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.0323
+    },
+    {
+     "chunk_id": "electronics13061141::0015",
+     "doc_id": "electronics13061141",
+     "score": 0.0318
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.0299
+    },
+    {
+     "chunk_id": "electronics13061141::0017",
+     "doc_id": "electronics13061141",
+     "score": 0.0296
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.4,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q003",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "Which public datasets did the ESD-YOLO authors combine to build their fall dataset, and how did they split it?",
+   "answerable": true,
+   "item_sha": "1b2913fd668d",
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.0318
+    },
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.0318
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.0317
+    },
+    {
+     "chunk_id": "electronics13061141::0014",
+     "doc_id": "electronics13061141",
+     "score": 0.0311
+    },
+    {
+     "chunk_id": "electronics13061141::0006",
+     "doc_id": "electronics13061141",
+     "score": 0.0311
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 0.25,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q005",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "How does ESD-YOLO modify the C2f module of the YOLOv8 backbone, and why only in the backbone?",
+   "answerable": true,
+   "item_sha": "99cfd686d509",
+   "retrieved": [
+    {
+     "chunk_id": "make5040083::0050",
+     "doc_id": "make5040083",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "make5040083::0049",
+     "doc_id": "make5040083",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "electronics13061141::0006",
+     "doc_id": "electronics13061141",
+     "score": 0.0301
+    },
+    {
+     "chunk_id": "electronics13061141::0017",
+     "doc_id": "electronics13061141",
+     "score": 0.0294
+    },
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.0261
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q007",
+   "type": "comparison",
+   "split": "dev",
+   "question": "Which YOLO version does each of these fall detection systems build on: the voice-assistant monitoring system, ESD-YOLO, the lightweight CGNS-YOLO network, and the scheme that combines a camera with WiFi signals?",
+   "answerable": true,
+   "item_sha": "eccc03637219",
+   "retrieved": [
+    {
+     "chunk_id": "s23229069::0008",
+     "doc_id": "s23229069",
+     "score": 0.0311
+    },
+    {
+     "chunk_id": "fi17080324::0019",
+     "doc_id": "fi17080324",
+     "score": 0.0305
+    },
+    {
+     "chunk_id": "s23229069::0033",
+     "doc_id": "s23229069",
+     "score": 0.0303
+    },
+    {
+     "chunk_id": "electronics13061141::0006",
+     "doc_id": "electronics13061141",
+     "score": 0.0302
+    },
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.0296
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.75,
+    "precision": 0.8,
+    "mrr": 1.0,
+    "doc_recall": 0.75
+   }
+  },
+  {
+   "id": "q008",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How do ESD-YOLO and CGNS-YOLO differ in the architectural changes they make to their baseline YOLO detectors, and in what each change is meant to achieve?",
+   "answerable": true,
+   "item_sha": "034fcd1ba29c",
+   "retrieved": [
+    {
+     "chunk_id": "s23229069::0030",
+     "doc_id": "s23229069",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "electronics13061141::0020",
+     "doc_id": "electronics13061141",
+     "score": 0.0305
+    },
+    {
+     "chunk_id": "electronics13061141::0006",
+     "doc_id": "electronics13061141",
+     "score": 0.0297
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.4,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q010",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How does the elderly monitoring scheme that combines YOLOv5s with WiFi signals handle a person who is not visible to the camera, compared with purely camera-based detectors such as ESD-YOLO?",
+   "answerable": true,
+   "item_sha": "789846213ff8",
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.031
+    },
+    {
+     "chunk_id": "app14199028::0010",
+     "doc_id": "app14199028",
+     "score": 0.0302
+    },
+    {
+     "chunk_id": "app14199028::0000",
+     "doc_id": "app14199028",
+     "score": 0.0301
+    },
+    {
+     "chunk_id": "app14199028::0007",
+     "doc_id": "app14199028",
+     "score": 0.0298
+    },
+    {
+     "chunk_id": "app14199028::0011",
+     "doc_id": "app14199028",
+     "score": 0.0298
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.6,
+    "mrr": 0.5,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q011",
+   "type": "comparison",
+   "split": "dev",
+   "question": "Which fall detection systems add a voice-based check after a suspected fall, and how does each use keypoint or pose information?",
+   "answerable": true,
+   "item_sha": "3422c0e7d2a3",
+   "retrieved": [
+    {
+     "chunk_id": "fi17080324::0013",
+     "doc_id": "fi17080324",
+     "score": 0.0309
+    },
+    {
+     "chunk_id": "fi17080324::0024",
+     "doc_id": "fi17080324",
+     "score": 0.0308
+    },
+    {
+     "chunk_id": "fi17080324::0000",
+     "doc_id": "fi17080324",
+     "score": 0.0307
+    },
+    {
+     "chunk_id": "fi17080324::0035",
+     "doc_id": "fi17080324",
+     "score": 0.0301
+    },
+    {
+     "chunk_id": "fi17080324::0027",
+     "doc_id": "fi17080324",
+     "score": 0.0296
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.4,
+    "mrr": 0.3333333333333333,
+    "doc_recall": 0.5
+   }
+  },
+  {
+   "id": "q013",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How do the 2022 systematic review, the 2023 literature review and the 2026 review each organise fall detection approaches into categories?",
+   "answerable": true,
+   "item_sha": "3a455b7f67c2",
+   "retrieved": [
+    {
+     "chunk_id": "s23115212::0002",
+     "doc_id": "s23115212",
+     "score": 0.0315
+    },
+    {
+     "chunk_id": "healthcare10010172::0010",
+     "doc_id": "healthcare10010172",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "healthcare10010172::0030",
+     "doc_id": "healthcare10010172",
+     "score": 0.0288
+    },
+    {
+     "chunk_id": "s23115212::0030",
+     "doc_id": "s23115212",
+     "score": 0.0288
+    },
+    {
+     "chunk_id": "healthcare10010172::0001",
+     "doc_id": "healthcare10010172",
+     "score": 0.0282
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.6666666666666666,
+    "precision": 0.4,
+    "mrr": 1.0,
+    "doc_recall": 0.6666666666666666
+   }
+  },
+  {
+   "id": "q014",
+   "type": "comparison",
+   "split": "dev",
+   "question": "How does the top-down HRNet-based fall detector differ from the YOLOv7-W6-Pose system in how people are detected and their pose estimated?",
+   "answerable": true,
+   "item_sha": "998bc9224765",
+   "retrieved": [
+    {
+     "chunk_id": "fi16120472::0020",
+     "doc_id": "fi16120472",
+     "score": 0.0315
+    },
+    {
+     "chunk_id": "s25134128::0011",
+     "doc_id": "s25134128",
+     "score": 0.0315
+    },
+    {
+     "chunk_id": "s25134128::0009",
+     "doc_id": "s25134128",
+     "score": 0.0289
+    },
+    {
+     "chunk_id": "fi16120472::0017",
+     "doc_id": "fi16120472",
+     "score": 0.0283
+    },
+    {
+     "chunk_id": "fi16120472::0016",
+     "doc_id": "fi16120472",
+     "score": 0.0282
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q016",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "In their introductions, what drawbacks do the ESD-YOLO paper and the HRNet-plus-YOLO paper give for wearable devices, smartphone-based detection and environmental sensors?",
+   "answerable": true,
+   "item_sha": "dc4b080e205b",
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0022",
+     "doc_id": "electronics13061141",
+     "score": 0.0325
+    },
+    {
+     "chunk_id": "s25134128::0001",
+     "doc_id": "s25134128",
+     "score": 0.0308
+    },
+    {
+     "chunk_id": "s23115212::0005",
+     "doc_id": "s23115212",
+     "score": 0.0305
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.0288
+    },
+    {
+     "chunk_id": "electronics13061141::0019",
+     "doc_id": "electronics13061141",
+     "score": 0.0284
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q017",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "Which processing stages and techniques does the 2021 review of vision-based fall detection systems cover, from preprocessing to tracking?",
+   "answerable": true,
+   "item_sha": "7154b7af01fe",
+   "retrieved": [
+    {
+     "chunk_id": "s21030947::0018",
+     "doc_id": "s21030947",
+     "score": 0.0325
+    },
+    {
+     "chunk_id": "s21030947::0006",
+     "doc_id": "s21030947",
+     "score": 0.031
+    },
+    {
+     "chunk_id": "fi17080324::0013",
+     "doc_id": "fi17080324",
+     "score": 0.0292
+    },
+    {
+     "chunk_id": "s21030947::0003",
+     "doc_id": "s21030947",
+     "score": 0.0291
+    },
+    {
+     "chunk_id": "s21030947::0005",
+     "doc_id": "s21030947",
+     "score": 0.0285
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q019",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "How do the fall detection reviews distinguish fall prediction from post-fall detection, and which sensors does the 2026 review tie to prediction?",
+   "answerable": true,
+   "item_sha": "9c2a06f15042",
+   "retrieved": [
+    {
+     "chunk_id": "s26041192::0013",
+     "doc_id": "s26041192",
+     "score": 0.0317
+    },
+    {
+     "chunk_id": "s26041192::0003",
+     "doc_id": "s26041192",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "healthcare10010172::0031",
+     "doc_id": "healthcare10010172",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "s26041192::0008",
+     "doc_id": "s26041192",
+     "score": 0.0295
+    },
+    {
+     "chunk_id": "s26041192::0000",
+     "doc_id": "s26041192",
+     "score": 0.0288
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.4,
+    "mrr": 0.3333333333333333,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q021",
+   "type": "synthesis",
+   "split": "dev",
+   "question": "What advantages do the papers give for one-stage YOLO detectors in real-time fall monitoring?",
+   "answerable": true,
+   "item_sha": "5517bdf27c1c",
+   "retrieved": [
+    {
+     "chunk_id": "fi16120472::0005",
+     "doc_id": "fi16120472",
+     "score": 0.0318
+    },
+    {
+     "chunk_id": "fi16120472::0036",
+     "doc_id": "fi16120472",
+     "score": 0.0303
+    },
+    {
+     "chunk_id": "fi16120472::0029",
+     "doc_id": "fi16120472",
+     "score": 0.0297
+    },
+    {
+     "chunk_id": "fi16120472::0003",
+     "doc_id": "fi16120472",
+     "score": 0.0284
+    },
+    {
+     "chunk_id": "electronics13061141::0003",
+     "doc_id": "electronics13061141",
+     "score": 0.0283
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.4,
+    "mrr": 0.25,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q022",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What inference speed in frames per second does the improved YOLOv12 fall detection model reach on a Raspberry Pi 5?",
+   "answerable": false,
+   "item_sha": "918d45366c1e",
+   "retrieved": [
+    {
+     "chunk_id": "info17070684::0007",
+     "doc_id": "info17070684",
+     "score": 0.0318
+    },
+    {
+     "chunk_id": "info17070684::0030",
+     "doc_id": "info17070684",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "info17070684::0031",
+     "doc_id": "info17070684",
+     "score": 0.0309
+    },
+    {
+     "chunk_id": "info17070684::0003",
+     "doc_id": "info17070684",
+     "score": 0.0305
+    },
+    {
+     "chunk_id": "info17070684::0000",
+     "doc_id": "info17070684",
+     "score": 0.0275
+    }
+   ],
+   "retrieval": null
+  },
+  {
+   "id": "q023",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "How accurately do vision-language models such as GPT-4V detect falls compared with YOLO-based detectors in these studies?",
+   "answerable": false,
+   "item_sha": "254fc1ebcc13",
+   "retrieved": [
+    {
+     "chunk_id": "fi17080324::0014",
+     "doc_id": "fi17080324",
+     "score": 0.0318
+    },
+    {
+     "chunk_id": "fi16120472::0003",
+     "doc_id": "fi16120472",
+     "score": 0.0283
+    },
+    {
+     "chunk_id": "fi16120472::0029",
+     "doc_id": "fi16120472",
+     "score": 0.0248
+    },
+    {
+     "chunk_id": "fi16120472::0006",
+     "doc_id": "fi16120472",
+     "score": 0.0244
+    },
+    {
+     "chunk_id": "electronics13061141::0016",
+     "doc_id": "electronics13061141",
+     "score": 0.0164
+    }
+   ],
+   "retrieval": null
+  },
+  {
+   "id": "q024",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What mAP does the best YOLO-based fall detector in these papers achieve on the CAUCAFall dataset?",
+   "answerable": false,
+   "item_sha": "ede8ba8f56aa",
+   "retrieved": [
+    {
+     "chunk_id": "fi17080324::0014",
+     "doc_id": "fi17080324",
+     "score": 0.0297
+    },
+    {
+     "chunk_id": "s25134128::0010",
+     "doc_id": "s25134128",
+     "score": 0.0296
+    },
+    {
+     "chunk_id": "s23229069::0028",
+     "doc_id": "s23229069",
+     "score": 0.0252
+    },
+    {
+     "chunk_id": "fi16120472::0006",
+     "doc_id": "fi16120472",
+     "score": 0.0233
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.0164
+    }
+   ],
+   "retrieval": null
+  },
+  {
+   "id": "q026",
+   "type": "unanswerable",
+   "split": "dev",
+   "question": "What accuracy does a TimeSformer or VideoMAE video transformer reach on fall detection in these studies?",
+   "answerable": false,
+   "item_sha": "169884ee74dd",
+   "retrieved": [
+    {
+     "chunk_id": "s26041192::0033",
+     "doc_id": "s26041192",
+     "score": 0.0299
+    },
+    {
+     "chunk_id": "s23115212::0022",
+     "doc_id": "s23115212",
+     "score": 0.028
+    },
+    {
+     "chunk_id": "healthcare10010172::0035",
+     "doc_id": "healthcare10010172",
+     "score": 0.0164
+    },
+    {
+     "chunk_id": "make5040083::0060",
+     "doc_id": "make5040083",
+     "score": 0.0164
+    },
+    {
+     "chunk_id": "electronics13061141::0013",
+     "doc_id": "electronics13061141",
+     "score": 0.0161
+    }
+   ],
+   "retrieval": null
+  },
+  {
+   "id": "q028",
+   "type": "comparison",
+   "split": "dev",
+   "question": "Which papers in the corpus focus on improving YOLOv5, YOLOv7, YOLOv8, and YOLOv12, respectively, for fall detection?",
+   "answerable": true,
+   "item_sha": "a98adc3adf5f",
+   "retrieved": [
+    {
+     "chunk_id": "s25134128::0035",
+     "doc_id": "s25134128",
+     "score": 0.0284
+    },
+    {
+     "chunk_id": "electronics13061141::0018",
+     "doc_id": "electronics13061141",
+     "score": 0.0284
+    },
+    {
+     "chunk_id": "info17070684::0032",
+     "doc_id": "info17070684",
+     "score": 0.0261
+    },
+    {
+     "chunk_id": "info17070684::0000",
+     "doc_id": "info17070684",
+     "score": 0.0253
+    },
+    {
+     "chunk_id": "info17070684::0003",
+     "doc_id": "info17070684",
+     "score": 0.0247
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 0.5,
+    "precision": 0.8,
+    "mrr": 1.0,
+    "doc_recall": 0.5
+   }
+  },
+  {
+   "id": "q029",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In video-based human activity recognition, how does a dynamic Bayesian network differ from a hidden Markov model in its treatment of the state space, and what is the tradeoff?",
+   "answerable": true,
+   "item_sha": "72fe952a07a1",
+   "retrieved": [
+    {
+     "chunk_id": "computers2020088::0039",
+     "doc_id": "computers2020088",
+     "score": 0.0328
+    },
+    {
+     "chunk_id": "computers2020088::0043",
+     "doc_id": "computers2020088",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "computers2020088::0040",
+     "doc_id": "computers2020088",
+     "score": 0.031
+    },
+    {
+     "chunk_id": "computers2020088::0038",
+     "doc_id": "computers2020088",
+     "score": 0.0308
+    },
+    {
+     "chunk_id": "computers2020088::0037",
+     "doc_id": "computers2020088",
+     "score": 0.0306
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q032",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the IFADS image-based fall detection system for elderly people, what height ratio relative to the person's earlier standing height is used as the threshold for declaring that a walking person has fallen, and why is it set slightly below the heel-sit ratio?",
+   "answerable": true,
+   "item_sha": "f2d5768b87a5",
+   "retrieved": [
+    {
+     "chunk_id": "app8101995::0028",
+     "doc_id": "app8101995",
+     "score": 0.0325
+    },
+    {
+     "chunk_id": "app8101995::0015",
+     "doc_id": "app8101995",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "app8101995::0040",
+     "doc_id": "app8101995",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "app8101995::0016",
+     "doc_id": "app8101995",
+     "score": 0.0312
+    },
+    {
+     "chunk_id": "app8101995::0000",
+     "doc_id": "app8101995",
+     "score": 0.0304
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q033",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the evaluation of the YOLOv7-W6-Pose elderly fall detection system, how many fall events did the model fail to detect, and how many times did it raise a false alarm?",
+   "answerable": true,
+   "item_sha": "9d02700149fa",
+   "retrieved": [
+    {
+     "chunk_id": "fi16120472::0017",
+     "doc_id": "fi16120472",
+     "score": 0.0315
+    },
+    {
+     "chunk_id": "fi16120472::0020",
+     "doc_id": "fi16120472",
+     "score": 0.0315
+    },
+    {
+     "chunk_id": "fi16120472::0009",
+     "doc_id": "fi16120472",
+     "score": 0.0304
+    },
+    {
+     "chunk_id": "fi16120472::0030",
+     "doc_id": "fi16120472",
+     "score": 0.0299
+    },
+    {
+     "chunk_id": "fi16120472::0029",
+     "doc_id": "fi16120472",
+     "score": 0.0295
+    }
+   ],
+   "retrieval": {
+    "hit": 0.0,
+    "recall": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q034",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the lightweight CGNS YOLO fall detection model built on YOLOv5s, at roughly which training epoch do the loss values level off, and what does that indicate about training?",
+   "answerable": true,
+   "item_sha": "b1da861c08fb",
+   "retrieved": [
+    {
+     "chunk_id": "s23229069::0025",
+     "doc_id": "s23229069",
+     "score": 0.0328
+    },
+    {
+     "chunk_id": "s23229069::0008",
+     "doc_id": "s23229069",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "s23229069::0030",
+     "doc_id": "s23229069",
+     "score": 0.0301
+    },
+    {
+     "chunk_id": "info17070684::0024",
+     "doc_id": "info17070684",
+     "score": 0.0299
+    },
+    {
+     "chunk_id": "s23229069::0028",
+     "doc_id": "s23229069",
+     "score": 0.0296
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q035",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In the HRNet design for human keypoint detection, what resolution does the fourth parallel branch operate at, and why is it added at the final stage?",
+   "answerable": true,
+   "item_sha": "cda68acaa3df",
+   "retrieved": [
+    {
+     "chunk_id": "a18080533::0010",
+     "doc_id": "a18080533",
+     "score": 0.0328
+    },
+    {
+     "chunk_id": "a18080533::0023",
+     "doc_id": "a18080533",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "a18080533::0011",
+     "doc_id": "a18080533",
+     "score": 0.032
+    },
+    {
+     "chunk_id": "a18080533::0024",
+     "doc_id": "a18080533",
+     "score": 0.0303
+    },
+    {
+     "chunk_id": "a18080533::0007",
+     "doc_id": "a18080533",
+     "score": 0.0291
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "doc_recall": 1.0
+   }
+  },
+  {
+   "id": "q036",
+   "type": "single_fact",
+   "split": "dev",
+   "question": "In a YOLOv8-based fall detection model for elderly people in complex scenes, how does the proposed EASlideloss modify the existing sliding-window loss, and what is the purpose of that modification?",
+   "answerable": true,
+   "item_sha": "d553b1f6e91c",
+   "retrieved": [
+    {
+     "chunk_id": "electronics13061141::0011",
+     "doc_id": "electronics13061141",
+     "score": 0.0328
+    },
+    {
+     "chunk_id": "electronics13061141::0000",
+     "doc_id": "electronics13061141",
+     "score": 0.0313
+    },
+    {
+     "chunk_id": "electronics13061141::0017",
+     "doc_id": "electronics13061141",
+     "score": 0.0308
+    },
+    {
+     "chunk_id": "electronics13061141::0021",
+     "doc_id": "electronics13061141",
+     "score": 0.0285
+    },
+    {
+     "chunk_id": "app14199028::0034",
+     "doc_id": "app14199028",
+     "score": 0.028
+    }
+   ],
+   "retrieval": {
+    "hit": 1.0,
+    "recall": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "doc_recall": 1.0
+   }
+  }
+ ]
+}

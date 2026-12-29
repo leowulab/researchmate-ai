@@ -11,11 +11,11 @@ import sys
 from datetime import datetime, timezone
 
 from researchmate.config import ROOT, get_settings
-from researchmate.embedding import Embedder
 from researchmate.evaluation import GOLDEN_PATH, evaluate, format_summary, load_golden, summarize, validate_golden
 from researchmate.llm import LLM
 from researchmate.rag import NaiveRAG
-from researchmate.retrieval import DenseRetriever, file_sha, load_chunks
+from researchmate.retrieval import file_sha, load_chunks
+from researchmate.search import build_retriever
 
 FREEZE_PATH = ROOT / "eval" / "corpus_freeze.json"
 
@@ -35,6 +35,11 @@ def main() -> None:
     ap.add_argument("--context-metadata", action="store_true", help="show venue/year/type in passage headers")
     ap.add_argument("--embed-metadata", action="store_true", help="use the index built with --embed-metadata")
     ap.add_argument("--max-per-doc", type=int, help="at most N chunks from the same paper in the top-k")
+    ap.add_argument("--mode", choices=["dense", "bm25", "hybrid"], help="first-stage retrieval")
+    ap.add_argument("--rerank", action="store_true", help="rerank the candidate pool with a cross-encoder")
+    ap.add_argument("--rerank-model", help="e.g. BAAI/bge-reranker-base")
+    ap.add_argument("--pool", type=int, help="candidates fetched before fusion / reranking")
+    ap.add_argument("--rrf-k", type=int)
     args = ap.parse_args()
 
     s = get_settings()
@@ -48,6 +53,11 @@ def main() -> None:
         s["retrieval"]["embed_metadata"] = True
     if args.max_per_doc:
         s["retrieval"]["max_per_doc"] = args.max_per_doc
+    for flag, key in (("mode", "mode"), ("rerank_model", "rerank_model"), ("pool", "pool"), ("rrf_k", "rrf_k")):
+        if getattr(args, flag):
+            s["retrieval"][key] = getattr(args, flag)
+    if args.rerank:
+        s["retrieval"]["rerank"] = True
     k = args.k or s["retrieval"]["top_k"]
     chunks = load_chunks()
     golden_all = load_golden()
@@ -70,9 +80,7 @@ def main() -> None:
         if not freeze_ok:
             print("WARNING: the corpus changed since the freeze: this run is NOT comparable with earlier runs.")
 
-    retriever = DenseRetriever.load(Embedder(s["retrieval"]["embedding_model"]), query_prefix=s["retrieval"]["query_prefix"],
-                                    embed_metadata=s["retrieval"]["embed_metadata"],
-                                    max_per_doc=s["retrieval"]["max_per_doc"])
+    retriever = build_retriever(s)
     llm = None if args.retrieval_only else LLM()
     g = s["generation"]
     system = NaiveRAG(retriever, llm, s["models"]["generator"], k=k, max_tokens=g["max_tokens"],
@@ -94,7 +102,10 @@ def main() -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     tags = (f"_{g['prompt_version']}" + ("_ctxmeta" if g["context_metadata"] else "")
             + ("_embmeta" if s["retrieval"]["embed_metadata"] else "")
-            + (f"_mpd{s['retrieval']['max_per_doc']}" if s["retrieval"]["max_per_doc"] else ""))
+            + (f"_mpd{s['retrieval']['max_per_doc']}" if s["retrieval"]["max_per_doc"] else "")
+            + (f"_{s['retrieval']['mode']}" if s["retrieval"]["mode"] != "dense" else "")
+            + ("_rr" if s["retrieval"]["rerank"] else "")
+            + (f"_pool{s['retrieval']['pool']}" if s["retrieval"]["mode"] != "dense" or s["retrieval"]["rerank"] else ""))
     name = args.name or f"{system.name}_k{k}{tags}_{args.split}{'_retrieval' if args.retrieval_only else ''}"
     path = ROOT / "eval" / "runs" / f"{name}_{stamp}.json"
     path.write_text(json.dumps({

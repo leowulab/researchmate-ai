@@ -1,7 +1,8 @@
 """Turn a run into a to-do list: WHY did each question fail?
 
     python scripts/analyze_run.py                       # latest full run
-    python scripts/analyze_run.py eval/runs/xxx.json
+    python scripts/analyze_run.py e1b                   # a run name (newest match) ...
+    python scripts/analyze_run.py eval/runs/xxx.json    # ... or a file
     python scripts/analyze_run.py --all                 # also list the questions that passed
 
 Labels: RETRIEVAL-MISS (evidence never retrieved) | PARTIAL-EVIDENCE (some evidence found, some not) |
@@ -12,6 +13,7 @@ import argparse
 import json
 from collections import Counter
 
+from researchmate.compare import resolve_run
 from researchmate.config import ROOT
 from researchmate.evaluation import diagnose, load_golden
 
@@ -28,7 +30,7 @@ def main() -> None:
     ap.add_argument("run", nargs="?")
     ap.add_argument("--all", action="store_true")
     args = ap.parse_args()
-    path = ROOT / args.run if args.run else latest_run()
+    path = resolve_run(args.run, ROOT) if args.run else latest_run()
     run = json.loads(path.read_text(encoding="utf-8"))
     gold = {g["id"]: g for g in load_golden()}
     print(f"{path.name} | k={run['k']} | {len(run['results'])} questions\n")

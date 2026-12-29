@@ -6,10 +6,9 @@
 import argparse
 
 from researchmate.config import get_settings
-from researchmate.embedding import Embedder
 from researchmate.llm import LLM
 from researchmate.rag import NaiveRAG
-from researchmate.retrieval import DenseRetriever
+from researchmate.search import build_retriever
 
 
 def main() -> None:
@@ -21,9 +20,7 @@ def main() -> None:
 
     s = get_settings()
     k = args.k or s["retrieval"]["top_k"]
-    retriever = DenseRetriever.load(Embedder(s["retrieval"]["embedding_model"]), query_prefix=s["retrieval"]["query_prefix"],
-                                    embed_metadata=s["retrieval"]["embed_metadata"],
-                                    max_per_doc=s["retrieval"]["max_per_doc"])
+    retriever = build_retriever(s)
     g = s["generation"]
     rag = NaiveRAG(retriever, LLM(), s["models"]["generator"], k=k, max_tokens=g["max_tokens"],
                    prompt_version=g["prompt_version"], context_metadata=g["context_metadata"])

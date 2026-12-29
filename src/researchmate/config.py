@@ -21,8 +21,13 @@ DEFAULT_SETTINGS = {
         "top_k": 5,
         "embed_metadata": False,       # put venue/year/type into the text that is embedded
         "max_per_doc": None,           # e.g. 2: at most 2 chunks from the same paper in the top-k
+        "mode": "hybrid",               # dense | bm25 | hybrid (dense + keyword, fused with RRF)
+        "pool": 30,                    # candidates fetched before fusion / reranking
+        "rrf_k": 60,                   # RRF constant: larger = flatter weighting of ranks
+        "rerank": True,               # cross-encoder reranking of the pool
+        "rerank_model": "Xenova/ms-marco-MiniLM-L-6-v2",
     },
-    "generation": {"max_tokens": 700, "prompt_version": "v1",
+    "generation": {"max_tokens": 1200, "prompt_version": "v2",
                    "context_metadata": False},   # show venue/year/type in each passage header
     "chunking": {},
 }

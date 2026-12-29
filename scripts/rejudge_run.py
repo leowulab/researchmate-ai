@@ -9,6 +9,7 @@ Uses: repair judge errors without paying for generation again; or compare two ju
 import argparse
 import json
 
+from researchmate.compare import resolve_run
 from researchmate.config import ROOT, get_settings
 from researchmate.evaluation import judge_answer, load_golden, summarize
 from researchmate.llm import LLM
@@ -23,7 +24,7 @@ def main() -> None:
     ap.add_argument("--judge-model")
     args = ap.parse_args()
 
-    path = ROOT / args.run
+    path = resolve_run(args.run, ROOT)
     run = json.loads(path.read_text(encoding="utf-8"))
     gold = {g["id"]: g for g in load_golden()}
     by_id = {c["chunk_id"]: c for c in load_chunks()}

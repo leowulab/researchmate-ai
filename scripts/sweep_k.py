@@ -12,9 +12,8 @@ Reading it:
 import argparse
 
 from researchmate.config import get_settings
-from researchmate.embedding import Embedder
 from researchmate.evaluation import load_golden, retrieval_metrics
-from researchmate.retrieval import DenseRetriever
+from researchmate.search import build_retriever
 
 
 def mean(xs):
@@ -28,10 +27,9 @@ def main() -> None:
     args = ap.parse_args()
 
     s = get_settings()
-    r = DenseRetriever.load(Embedder(s["retrieval"]["embedding_model"]), query_prefix=s["retrieval"]["query_prefix"],
-                            embed_metadata=s["retrieval"]["embed_metadata"],
-                                    max_per_doc=s["retrieval"]["max_per_doc"])
     items = [g for g in load_golden() if g["answerable"] and (args.split == "all" or g["split"] == args.split)]
+    s["retrieval"]["pool"] = max(s["retrieval"]["pool"], max(args.ks))      # reranking must see at least max(k) candidates
+    r = build_retriever(s)
     pool = {g["id"]: r.retrieve(g["question"], max(args.ks)) for g in items}
 
     print(f"{len(items)} answerable questions ({args.split})\n")

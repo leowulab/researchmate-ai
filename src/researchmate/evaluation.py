@@ -199,14 +199,32 @@ def _as_score(v) -> int:
     return int(f)
 
 
+def _lenient_judge(text: str) -> dict | None:
+    """Fallback when strict JSON fails (typically an unescaped quote inside "reason"): read the three fields directly."""
+    c = re.search(r'"?correctness"?\s*[:=]\s*"?(\d)', text)
+    f = re.search(r'"?faithfulness"?\s*[:=]\s*"?(\d)', text)
+    a = re.search(r'"?abstained"?\s*[:=]\s*"?(true|false)', text, re.I)
+    if not (c and f and a):
+        return None
+    r = re.search(r'"?reason"?\s*[:=]\s*"(.*)', text, re.DOTALL)
+    reason = r.group(1).rstrip('"}\n ') if r else ""
+    return {"correctness": int(c.group(1)), "faithfulness": int(f.group(1)),
+            "abstained": a.group(1).lower() == "true", "reason": reason}
+
+
 def parse_judge(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.DOTALL)
     if not m:
-        return {"error": f"no JSON in judge output: {text[:80]!r}"}
+        out = _lenient_judge(text)
+        return out if out else {"error": f"no JSON in judge output: {text[:80]!r}"}
     try:
         d = json.loads(m.group(0))
         out = {"correctness": _as_score(d["correctness"]), "faithfulness": _as_score(d["faithfulness"]),
                "abstained": _as_bool(d["abstained"]), "reason": str(d.get("reason", ""))}
+    except json.JSONDecodeError as e:
+        out = _lenient_judge(text)
+        if out is None:
+            return {"error": f"bad judge JSON ({e}): {text[:80]!r}"}
     except (ValueError, KeyError, TypeError) as e:
         return {"error": f"bad judge JSON ({e}): {text[:80]!r}"}
     if out["correctness"] not in (0, 1, 2) or out["faithfulness"] not in (0, 1, 2):

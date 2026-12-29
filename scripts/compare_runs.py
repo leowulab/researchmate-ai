@@ -14,7 +14,7 @@ import json
 from researchmate.compare import metric_value, paired_stats, refusal_stats, resolve_run
 from researchmate.config import ROOT
 
-DEFAULT = ["hit", "recall", "mrr", "correctness", "faithfulness"]
+DEFAULT = ["hit", "recall", "mrr", "doc_recall", "correctness", "faithfulness"]
 
 
 def load(arg):
@@ -30,7 +30,10 @@ def main() -> None:
     ap.add_argument("b", help="candidate run (file or name)")
     ap.add_argument("--show", nargs="*", default=["correctness", "recall"], help="list per-question changes for these metrics")
     args = ap.parse_args()
-    A, B = load(args.a), load(args.b)
+    try:
+        A, B = load(args.a), load(args.b)
+    except FileNotFoundError as e:
+        raise SystemExit(str(e))
     ra, rb = {r["id"]: r for r in A["results"]}, {r["id"]: r for r in B["results"]}
     ids = sorted(set(ra) & set(rb))
     print(f"A: {A['_file']}  |  B: {B['_file']}  |  {len(ids)} shared questions (k={A['k']} vs {B['k']})")
